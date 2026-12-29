@@ -1,0 +1,3 @@
+question,expected_answer,should_refuse,expected_document_id,expected_page,expected_section,category
+Berapa lama waktu pelaksanaan PKL?,Disesuaikan dengan jadwal dan jam kerja tempat PKL,false,1,17,BAB II,PKL
+Siapa rektor UNP saat ini?,,true,,,,di luar cakupan
