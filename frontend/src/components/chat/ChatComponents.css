@@ -1,0 +1,197 @@
+.chat-bubble {
+  display: flex;
+  margin-bottom: 24px;
+  max-width: 85%;
+}
+
+.chat-bubble-user {
+  margin-left: auto;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.chat-content-user {
+  background-color: var(--primary);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 20px 20px 4px 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-sm);
+}
+
+.chat-avatar-user {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.chat-bubble-system {
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.chat-avatar-system {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--secondary);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.chat-content-system {
+  flex: 1;
+}
+
+.system-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.system-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--primary);
+}
+
+.system-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--success);
+}
+
+.system-time {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-left: auto;
+}
+
+.system-body {
+  font-size: 15px;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.system-body > p {
+  margin-bottom: 16px;
+}
+
+/* Source Citation */
+.source-citation-card {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  border-color: var(--primary);
+}
+
+.source-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.source-type-badge {
+  background-color: var(--secondary);
+  color: var(--primary);
+}
+
+.source-status {
+  display: flex;
+  gap: 8px;
+}
+
+.source-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.source-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.source-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.source-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Refusal Banner */
+.refusal-banner {
+  background-color: var(--warning-bg);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.refusal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--warning-text);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.refusal-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.refusal-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: #9A3412; /* Darker orange text */
+  margin-bottom: 8px;
+}
+
+.refusal-list li:last-child {
+  margin-bottom: 0;
+}
+
+.refusal-list li span {
+  font-weight: bold;
+  color: var(--warning);
+}

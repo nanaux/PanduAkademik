@@ -1,0 +1,23 @@
+.jangkar-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.card-clickable {
+  cursor: pointer;
+}
+
+.card-clickable:hover {
+  border-color: var(--secondary-light);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Padding variants */
+.card-padding-none { padding: 0; }
+.card-padding-sm { padding: var(--space-16); }
+.card-padding-md { padding: var(--space-24); }
+.card-padding-lg { padding: var(--space-32); }

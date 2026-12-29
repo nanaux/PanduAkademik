@@ -1,0 +1,9 @@
+.faq-category {
+  background-color: var(--secondary-light);
+  color: var(--secondary);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+}

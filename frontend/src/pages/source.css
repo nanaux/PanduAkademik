@@ -1,0 +1,117 @@
+.source-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.source-header-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+
+.source-title-section {
+  margin-bottom: 48px;
+}
+
+.source-title {
+  font-size: 28px;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+
+.source-layout-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.source-content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.source-text-card {
+  padding: 32px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.source-text-card h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.source-quote {
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.highlight-text {
+  background-color: #fef08a; /* Soft yellow highlight */
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+
+.source-meta-card {
+  padding: 24px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  align-self: flex-start;
+}
+
+.meta-group {
+  margin-bottom: 16px;
+}
+
+.meta-group:last-child {
+  margin-bottom: 0;
+}
+
+.meta-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.meta-value {
+  font-size: 15px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.usage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #ecfdf5;
+  color: var(--success);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .source-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}

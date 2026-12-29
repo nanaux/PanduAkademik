@@ -1,0 +1,211 @@
+.help-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.help-content {
+  padding: var(--space-32);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.help-header-text {
+  margin-bottom: var(--space-40);
+  margin-top: var(--space-16);
+}
+
+.help-page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-12);
+  letter-spacing: -0.5px;
+}
+
+.help-page-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-32);
+}
+
+/* Sidebar Contact Info */
+.contact-card {
+  padding: 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 80px;
+}
+
+.contact-icon-wrapper {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-20);
+}
+
+.contact-card h3 {
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: var(--space-8);
+}
+
+.contact-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-24);
+}
+
+.contact-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-24);
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.contact-list li svg {
+  color: var(--primary);
+}
+
+
+/* Main Guide & Form section */
+.help-guide-card {
+  padding: 32px;
+  margin-bottom: var(--space-32);
+}
+
+.help-section-title {
+  font-size: 18px;
+  color: var(--primary-dark);
+  margin-bottom: var(--space-24);
+  font-weight: 700;
+}
+
+.guide-step {
+  display: flex;
+  gap: var(--space-20);
+  margin-bottom: var(--space-24);
+}
+
+.guide-step:last-child {
+  margin-bottom: 0;
+}
+
+.step-circle {
+  width: 32px;
+  height: 32px;
+  background-color: var(--primary);
+  color: var(--surface);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.step-text h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-8);
+}
+
+.step-text p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Support form */
+.help-support-block {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 32px;
+}
+
+.support-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--space-24);
+}
+
+.support-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.form-group-help {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.form-group-help label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.help-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 14px;
+  background-color: var(--secondary-light);
+  outline: none;
+  transition: all 0.2s;
+  color: var(--text-primary);
+}
+
+.help-input:focus {
+  border-color: var(--primary);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.submit-ticket-btn {
+  align-self: flex-start;
+  margin-top: var(--space-8);
+}
+
+
+@media (max-width: 900px) {
+  .help-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-card {
+    position: static;
+  }
+}

@@ -1,0 +1,131 @@
+.document-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.document-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.document-title {
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.document-meta-pills {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.pill {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-primary {
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.pill-success {
+  background-color: #ecfdf5;
+  color: var(--success);
+}
+
+.pill-outline {
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.document-content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.doc-section-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.doc-section-card h3 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.meta-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.meta-table tr:last-child td {
+  border-bottom: none;
+}
+
+.meta-table td:first-child {
+  color: var(--text-secondary);
+  width: 120px;
+}
+
+.meta-table td:last-child {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.ocr-result-box {
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--text);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.preview-placeholder {
+  width: 100%;
+  height: 300px;
+  background-color: #e2e8f0;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  border: 1px dashed #cbd5e1;
+}
+
+@media (max-width: 768px) {
+  .document-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
