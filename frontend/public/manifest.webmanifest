@@ -1,0 +1,17 @@
+{
+  "name": "Pandu | Pemandu Kampus UNP",
+  "short_name": "Pandu",
+  "description": "Pemandu kampus UNP: akademik, beasiswa, KKN, maba, lomba, seminar, dan berita dari sumber resmi.",
+  "lang": "id",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F8FC",
+  "theme_color": "#123B66",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,12 +1,160 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>jangkar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pandu | Pemandu Kampus UNP</title>
+    <meta name="description" content="Pandu, pemandu kampus UNP: akademik, beasiswa, KKN, maba, lomba, seminar, dan berita kampus dari sumber resmi." />
+    <meta name="theme-color" content="#123B66" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pandu" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Font tidak menahan tampilan: bila internet lambat/mati, splash tetap langsung muncul. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <link rel="preload" as="image" href="/splash/hello.webp" />
+    <script>
+      /* Tema sebelum halaman tampil (tanpa kedipan putih). Pilihan: light | dark | system. */
+      (function () {
+        var p = 'system';
+        try { p = localStorage.getItem('pandu_theme') || 'system'; } catch (e) {}
+        var dark = p === 'dark' || (p === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0B1320');
+      })();
+    </script>
+    <style>
+      /* Splash: shown only while the app bundle loads and the server config is
+         fetched. It fades in after a short delay, so a fast load never flashes it. */
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: #F5F8FC;
+        font-family: 'Segoe UI', 'Selawik', -apple-system, system-ui, Roboto, sans-serif;
+        color: #123B66;
+        padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+        transition: opacity 260ms ease;
+      }
+      #splash .splash-inner { display: flex; flex-direction: column; align-items: center; gap: 10px;
+        opacity: 0; animation: splashIn 360ms ease 140ms forwards; }
+      /* Stiker panda bergantian: yang lama mengecil & menghilang, yang baru muncul dengan pantulan kecil. */
+      #splash .splash-stage { position: relative; width: 150px; height: 150px; }
+      #splash .splash-stage img { position: absolute; inset: 0; width: 150px; height: 150px; object-fit: contain;
+        opacity: 0; transform: scale(0.82) translateY(6px); transform-origin: 50% 90%;
+        transition: opacity 240ms ease, transform 320ms cubic-bezier(.34,1.56,.64,1); }
+      #splash .splash-stage img.is-on { opacity: 1; transform: none; }
+      #splash .splash-stage img.is-off { opacity: 0; transform: scale(0.7); transition-duration: 140ms, 140ms; }
+      #splash .splash-name { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+      #splash .splash-tag { font-size: 14px; color: #667085; }
+      #splash .splash-dots { display: flex; gap: 6px; margin-top: 8px; }
+      #splash .splash-dots i { width: 7px; height: 7px; border-radius: 50%; background: #C9A24D; opacity: 0.35; animation: splashDot 1s ease-in-out infinite; }
+      #splash .splash-dots i:nth-child(2) { animation-delay: 0.15s; }
+      #splash .splash-dots i:nth-child(3) { animation-delay: 0.3s; }
+      #splash.is-leaving { opacity: 0; pointer-events: none; }
+      #splash .splash-tap { margin-top: 6px; font: 500 13px 'Poppins', 'Segoe UI', system-ui, sans-serif; color: #123B66; background: rgba(18,59,102,0.08);
+        border: 1px solid rgba(18,59,102,0.18); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+      #splash .splash-tap[hidden] { display: none; }
+      :root[data-theme="dark"] #splash .splash-tap { color: #E6EDF6; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+      :root[data-theme="dark"] { background: #0B1320; color-scheme: dark; }
+      :root[data-theme="dark"] #splash { background: #0B1320; color: #E6EDF6; }
+      :root[data-theme="dark"] #splash .splash-tag { color: #A3B1C2; }
+      :root[data-theme="dark"] #splash .splash-dots i { background: #D9B65F; }
+      @keyframes splashIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @keyframes splashDot { 50% { opacity: 1; transform: translateY(-3px); } }
+      /* "Kurangi gerakan" (mis. Windows: Efek animasi mati): stiker tetap berganti, tapi hanya memudar - tanpa melompat/membesar. */
+      @media (prefers-reduced-motion: reduce) { #splash *, #splash { animation: none !important; } #splash .splash-inner { opacity: 1; }
+        #splash .splash-stage img, #splash .splash-stage img.is-on, #splash .splash-stage img.is-off { transform: none !important; transition: opacity 200ms ease !important; } }
+    </style>
   </head>
   <body>
+    <div id="splash" role="status" aria-label="Pandu sedang dimuat">
+      <div class="splash-inner">
+        <div class="splash-stage" id="splash-stage">
+          <img class="is-on" src="/splash/hello.webp" alt="" width="150" height="150" />
+        </div>
+        <div class="splash-name">Pandu</div>
+        <div class="splash-tag" id="splash-tag">Pemandu Kampus UNP</div>
+        <script>
+          /* Bahasa splash mengikuti pilihan terakhir (sebelum React dimuat). */
+          (function () {
+            var m = { en: ['en', 'UNP Campus Guide'], zh: ['zh-CN', 'UNP 校园向导'] }, l;
+            try { l = localStorage.getItem('pandu_lang'); } catch (e) {}
+            if (!l) { var n = (navigator.language || '').slice(0, 2).toLowerCase(); l = n === 'zh' || n === 'en' ? n : 'id'; }
+            if (m[l]) { document.documentElement.lang = m[l][0]; document.getElementById('splash-tag').textContent = m[l][1]; }
+          })();
+        </script>
+        <div class="splash-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button type="button" class="splash-tap" id="splash-tap" hidden>🔊 Ketuk untuk suara</button>
+      </div>
+      <script>
+        /* Berkedip: stiker hilang, jeda singkat, stiker berikutnya muncul - tiap ±0,6 detik. main.jsx menahan splash minimal ~2,9 detik pada pembukaan
+           pertama di sesi ini (supaya semua gaya sempat terlihat), dan singkat saja sesudahnya. */
+        (function () {
+          window.__splashStart = Date.now();
+          /* Suara "Pan-du!" dari panda (bukan suara manusia). Hanya saat pembukaan pertama di sesi ini,
+             dan bisa dimatikan di Pengaturan -> Suara. Browser sering menahan suara sebelum layar
+             disentuh; kalau ditahan, suara diputar saat sentuhan pertama selama splash masih tampil. */
+          (function () {
+            var on = true, seen = false;
+            try { on = localStorage.getItem('pandu_sound') !== 'off'; seen = sessionStorage.getItem('pandu_splash_seen') === '1'; } catch (e) {}
+            if (!on || seen) return;
+            var voice = new Audio('/sound/pandu.mp3'); voice.volume = 0.7; voice.preload = 'auto';
+            var played = false;
+            /* Browser menahan suara sebelum ada sentuhan: tampilkan ajakan kecil "Ketuk untuk suara". */
+            var hint = function (show) {
+              var b = document.getElementById('splash-tap'); if (!b) return;
+              var txt = { en: '🔊 Tap for sound', zh: '🔊 轻触播放声音' }[document.documentElement.lang.slice(0, 2)];
+              if (txt) b.textContent = txt;
+              b.hidden = !show;
+            };
+            var play = function () {
+              if (played) return;
+              var p = voice.play();
+              if (p && p.then) p.then(function () { played = true; hint(false); }).catch(function () { hint(true); });
+              else played = true;
+            };
+            setTimeout(play, 250);
+            var onTouch = function () { if (document.getElementById('splash')) play(); cleanup(); };
+            var cleanup = function () { window.removeEventListener('pointerdown', onTouch); window.removeEventListener('keydown', onTouch); };
+            window.addEventListener('pointerdown', onTouch, { once: true });
+            window.addEventListener('keydown', onTouch, { once: true });
+            setTimeout(cleanup, 3500);
+          })();
+          var poses = ['hello', 'wave', 'reading', 'laugh', 'semangat'];   // 5 gaya terbaik, berhenti di "Semangat!"
+          var stage = document.getElementById('splash-stage');
+          if (!stage) return;
+          var imgs = [stage.firstElementChild];
+          for (var i = 1; i < poses.length; i++) {
+            var im = new Image(); im.src = '/splash/' + poses[i] + '.webp'; im.alt = ''; im.width = 150; im.height = 150;
+            stage.appendChild(im); imgs.push(im);
+          }
+          /* Urutan berbasis langkah (bukan jam dinding): walau laptop sibuk memuat aplikasi, kelima stiker
+             tetap tampil berurutan, dan splash baru ditutup setelah stiker terakhir ("Semangat!") terlihat. */
+          var done; window.__splashDone = new Promise(function (r) { done = r; });
+          var ready = function (img, cb) {
+            if (img.complete && img.naturalWidth) return cb();
+            var fired = false, go = function () { if (!fired) { fired = true; cb(); } };
+            img.addEventListener('load', go, { once: true }); img.addEventListener('error', go, { once: true });
+            setTimeout(go, 400);
+          };
+          var show = function (i) {
+            if (i >= imgs.length) { setTimeout(done, 300); return; }   // biarkan "Semangat!" terlihat sejenak
+            ready(imgs[i], function () {
+              if (i > 0) imgs[i - 1].className = 'is-off';            // 1) stiker lama menghilang (berkedip)
+              window.__splashTimer = setTimeout(function () {           // 2) jeda kosong, lalu stiker baru muncul
+                if (i > 0) imgs[i - 1].className = '';
+                imgs[i].className = 'is-on';
+                window.__splashTimer = setTimeout(function () { show(i + 1); }, 300);
+              }, i > 0 ? 110 : 0);
+            });
+          };
+          window.__splashTimer = setTimeout(function () { show(1); }, 380);
+        })();
+      </script>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

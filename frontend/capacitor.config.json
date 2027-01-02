@@ -1,0 +1,30 @@
+{
+  "appId": "id.ac.unp.pandu",
+  "appName": "Pandu",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#F5F8FC",
+    "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#F5F8FC",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": true,
+      "backgroundColor": "#F5F8FC",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#123B66"
+    },
+    "StatusBar": {
+      "overlaysWebView": false
+    }
+  }
+}
