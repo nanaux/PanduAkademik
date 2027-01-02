@@ -1,0 +1,16 @@
+.validity-cell { --vc: var(--hue-green, #18A66B); display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+.validity-cell.is-open { --vc: var(--hue-blue, #2F7FD1); }
+.validity-cell.is-soon { --vc: var(--hue-amber, #E9A23B); }
+.validity-cell.is-ended { --vc: var(--hue-rose, #E5546B); }
+.validity-range { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.validity-from { color: var(--text-secondary); font-weight: 500; }
+.validity-range > svg { color: var(--text-muted); }
+.validity-until {
+  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 999px; font-weight: 700;
+  color: color-mix(in srgb, var(--vc) 80%, var(--text-primary));
+  background: color-mix(in srgb, var(--vc) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--vc) 32%, transparent);
+}
+.validity-hint { white-space: nowrap; font-size: 11px; font-weight: 600; color: color-mix(in srgb, var(--vc) 80%, var(--text-primary)); }

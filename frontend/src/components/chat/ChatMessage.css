@@ -27,23 +27,33 @@
 
 /* User Bubble Styles */
 .user-bubble {
-  background-color: var(--primary); 
-  color: var(--surface); 
+  background-color: var(--primary);
+  color: var(--text-on-primary);
   border-bottom-right-radius: 4px; /* classic chat tail */
-  padding: 16px 20px;
+  padding: var(--space-16) var(--space-20);
   font-size: 15px;
   line-height: 1.6;
-  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.15);
+  box-shadow: var(--shadow-sm);
 }
+
+.user-bubble .chat-message-content { margin-bottom: 0; }
+.user-bubble .chat-message-content p { color: var(--text-on-primary); }
 
 /* Assistant Bubble Styles */
 .assistant-bubble {
-  background-color: var(--surface); 
+  background-color: var(--surface);
   color: var(--text-primary);
-  border: 1px solid var(--border); 
+  border: 1px solid var(--border);
   border-bottom-left-radius: 4px;
-  padding: 24px;
-  box-shadow: 0 4px 12px rgba(23, 43, 77, 0.04);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-sm);
+}
+
+/* A refusal gets its own surface so a student never mistakes "no verified
+   source covers this" for an ordinary answer. */
+.refusal-bubble {
+  background-color: var(--surface-sunken);
+  border-color: var(--warning-border);
 }
 
 /* Assistant Header inside bubble */
@@ -59,19 +69,18 @@
 .assistant-avatar {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-
-.bg-blue-tint {
   background-color: var(--primary-light);
+  color: var(--primary);
 }
 
-.text-primary {
-  color: var(--primary);
+.assistant-avatar.is-refusal {
+  background-color: var(--warning-tint);
+  color: var(--warning);
 }
 
 .assistant-meta {
@@ -91,16 +100,46 @@
   color: var(--text-secondary);
 }
 
-.verified-badge {
+/* Badges take their colour from the palette rather than one-off hexes. */
+.answer-badge {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--space-4);
+  font-size: var(--text-xs);
   font-weight: 600;
-  color: #166534;
-  background-color: #d1fae5;
-  padding: 4px 10px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.answer-badge.verified {
+  color: var(--success);
+  background-color: var(--success-tint);
+  border-color: var(--success-border);
+}
+
+.answer-badge.private {
+  color: var(--warning);
+  background-color: var(--warning-tint);
+  border-color: var(--warning-border);
+}
+
+.private-note {
+  margin: 0 0 var(--space-12) 0;
+  padding: var(--space-8) var(--space-12);
+  border-left: 2px solid var(--warning);
+  background-color: var(--warning-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.answer-badge.refusal {
+  color: var(--warning);
+  background-color: var(--warning-tint);
+  border-color: var(--warning-border);
 }
 
 .chat-message-content {
@@ -124,3 +163,118 @@
   flex-direction: column;
   gap: var(--space-12);
 }
+
+
+/* ---- Refusal follow-up ---- */
+
+.refusal-next {
+  margin-top: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-md);
+  background-color: var(--warning-tint);
+  border: 1px solid var(--warning-border);
+}
+
+.refusal-next p {
+  margin: 0 0 var(--space-12) 0;
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.refusal-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-md);
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.refusal-action:hover {
+  background-color: var(--primary-dark);
+  color: var(--text-on-primary);
+}
+
+/* ---- Citations ---- */
+
+.citations-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.citations-count {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* ---- Message actions ---- */
+
+.message-actions {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.message-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: none;
+  border: none;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.message-action:hover {
+  color: var(--primary);
+  background-color: var(--primary-tint);
+}
+
+.error-bubble {
+  background-color: var(--danger-tint);
+  border-color: var(--danger-border);
+}
+
+.assistant-avatar.is-error {
+  background-color: var(--surface);
+  color: var(--danger);
+}
+
+.message-vote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.message-vote-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-right: var(--space-4);
+}
+
+.message-action.is-active.up {
+  color: var(--success);
+  background-color: var(--success-tint);
+}
+
+.message-action.is-active.down {
+  color: var(--danger);
+  background-color: var(--danger-tint);
+}
+.message-report { margin-left: auto; text-decoration: none; color: var(--text-muted); }
+.message-report:hover { color: var(--primary); }
+.message-report.is-suggested { color: var(--danger, #B42318); font-weight: 600; }

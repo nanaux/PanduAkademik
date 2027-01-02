@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Copy, ExternalLink, ChevronDown, Anchor } from 'lucide-react';
+import { ShieldCheck, Copy, ExternalLink, ChevronDown, Compass } from 'lucide-react';
 import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
@@ -20,11 +20,11 @@ export const ChatBubbleSystem = ({ children, time = 'Baru saja' }) => {
   return (
     <div className="chat-bubble chat-bubble-system">
       <div className="chat-avatar-system">
-        <Anchor size={16} />
+        <Compass size={16} />
       </div>
       <div className="chat-content-system">
         <div className="system-header">
-          <span className="system-name">JANGKAR</span>
+          <span className="system-name">Pandu</span>
           <span className="system-status-dot"></span>
           <span className="system-time">{time}</span>
         </div>
@@ -81,7 +81,7 @@ export const RefusalBanner = () => {
       <ul className="refusal-list">
         <li><span>×</span> Pertanyaan bersifat personal (data akademik mahasiswa)</li>
         <li><span>×</span> Informasi tidak tersedia dalam dokumen publik UNP</li>
-        <li><span>×</span> JANGKAR tidak memiliki akses ke sistem data mahasiswa</li>
+        <li><span>×</span> Pandu tidak memiliki akses ke sistem data mahasiswa</li>
       </ul>
     </div>
   );

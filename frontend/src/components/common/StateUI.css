@@ -22,7 +22,7 @@
 }
 
 .error-icon {
-  background-color: #fee2e2;
+  background-color: var(--danger-tint);
   color: var(--error);
 }
 

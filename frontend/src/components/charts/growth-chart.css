@@ -1,0 +1,175 @@
+/* Panel navy bergaya "blueprint" terinspirasi grafik enterprise:
+   Grid halus, batang gradien biru-cyan, garis ganda (Emas & Teal) berujung panah */
+.gchart {
+  position: relative;
+  background: var(--brand-deep, #0B2947);
+  border-radius: 10px;
+  padding: 16px 16px 8px;
+  color: #fff;
+}
+
+.gchart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.gchart-kicker {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.gchart-big {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.gchart-big strong {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.gchart-big span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.gchart-big em {
+  font-style: normal;
+  font-size: 11px;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.12);
+  color: #FBBF24;
+}
+
+.gchart-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.gchart-legend li { display: inline-flex; align-items: center; gap: 6px; }
+
+.lg-bar {
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(to top, #1e3a8a, #60a5fa);
+  display: inline-block;
+}
+
+.lg-line {
+  width: 16px;
+  height: 2px;
+  display: inline-block;
+}
+
+.lg-line.gold {
+  background: #F59E0B;
+}
+
+.lg-line.teal {
+  background: #14B8A6;
+  border-top: 2px dashed #14B8A6;
+  height: 0;
+}
+
+.gchart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.gchart-grid-minor line { stroke: rgba(255, 255, 255, 0.05); stroke-width: 1; }
+.gchart-grid-major line { stroke: rgba(255, 255, 255, 0.12); stroke-width: 1; }
+.gchart-axis { stroke: rgba(255, 255, 255, 0.6); stroke-width: 1.25; }
+
+.gchart-tick,
+.gchart-label {
+  fill: rgba(255, 255, 255, 0.65);
+  font-size: 10.5px;
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
+}
+
+.gchart-bar {
+  opacity: 0.9;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.gchart-bar.is-hover {
+  opacity: 1;
+  filter: brightness(1.2);
+}
+
+.gchart-svg:hover .gchart-bar:not(.is-hover) {
+  opacity: 0.45;
+}
+
+/* Garis Tren Emas */
+.gchart-line-gold {
+  fill: none;
+  stroke: #F59E0B;
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.3));
+}
+
+/* Garis Tren Teal/Cyan */
+.gchart-line-teal {
+  fill: none;
+  stroke: #14B8A6;
+  stroke-width: 1.75;
+  stroke-dasharray: 4 4;
+  filter: drop-shadow(0 2px 4px rgba(20, 184, 166, 0.25));
+}
+
+.gchart-dot.gold {
+  fill: #0B2947;
+  stroke: #F59E0B;
+  stroke-width: 2;
+}
+
+.gchart-dot.teal {
+  fill: #0B2947;
+  stroke: #14B8A6;
+  stroke-width: 2;
+}
+
+.gchart-cursor { stroke: rgba(255, 255, 255, 0.25); stroke-width: 1; }
+
+.gchart-tip {
+  position: absolute;
+  top: 64px;
+  transform: translateX(-50%);
+  background: #ffffff;
+  color: #0B2947;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid #cbd5e1;
+  z-index: 5;
+}
+
+.gchart-tip strong { font-size: 12px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; margin-bottom: 2px; }
+
+/* Ringkasan status di bawah grafik */
+.chart-card .gchart + .sbars { margin-top: 18px; }

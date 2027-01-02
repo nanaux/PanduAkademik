@@ -1,0 +1,19 @@
+.theme-toggle {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 34px; height: 34px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background-color: var(--surface); color: var(--text-secondary); cursor: pointer;
+}
+.theme-toggle:hover { color: var(--primary); border-color: var(--primary); }
+.theme-toggle:focus-visible, .theme-seg button:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-color: var(--primary); }
+.theme-toggle.is-dark { background-color: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.8); }
+.theme-toggle.is-dark:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.4); }
+
+.theme-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-md); background-color: var(--surface-sunken); }
+.theme-seg button {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; color: var(--text-secondary); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.theme-seg button:hover { color: var(--text-primary); }
+.theme-seg button.is-on { background-color: var(--surface); color: var(--primary); border-color: var(--border); box-shadow: var(--shadow-sm); }

@@ -1,0 +1,21 @@
+.brand-mark {
+  width: var(--brand-size);
+  height: var(--brand-size);
+  border-radius: calc(var(--brand-size) * 0.24);
+  background-color: var(--brand);
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+}
+
+.brand-mark.is-bare { background-color: var(--accent-tint); }

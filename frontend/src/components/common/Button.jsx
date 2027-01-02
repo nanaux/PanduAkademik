@@ -12,7 +12,7 @@ const Button = ({
   type = 'button',
   className = ''
 }) => {
-  const baseClass = 'jangkar-btn';
+  const baseClass = 'pandu-btn';
   const classes = [
     baseClass,
     `${baseClass}--${variant}`,

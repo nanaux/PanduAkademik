@@ -1,39 +1,44 @@
-.jangkar-badge {
+.pandu-badge {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .badge-primary {
   background-color: var(--primary-light);
-  color: var(--primary-dark);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
 }
 
 .badge-gray {
-  background-color: #f1f5f9;
+  background-color: var(--secondary-light);
   color: var(--text-secondary);
+  border: 1px solid var(--border);
 }
 
 .badge-success {
-  background-color: #d1fae5;
-  color: #065f46;
+  background-color: var(--success-tint);
+  color: var(--success);
+  border: 1px solid var(--success-border);
 }
 
 .badge-warning {
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: var(--warning-tint);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
 }
 
 .badge-error {
-  background-color: #fee2e2;
-  color: #991b1b;
+  background-color: var(--danger-tint);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
 }
 
 .badge-accent {
-  background-color: #fefce8;
+  background-color: var(--accent-tint);
   color: var(--accent);
-  border: 1px solid #fef08a;
+  border: 1px solid var(--accent-border);
 }

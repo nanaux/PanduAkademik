@@ -4,7 +4,7 @@ import './Card.css';
 const Card = ({ children, padding = 'md', className = '', onClick }) => {
   const isClickable = !!onClick;
   const classes = [
-    'jangkar-card',
+    'pandu-card',
     `card-padding-${padding}`,
     isClickable ? 'card-clickable' : '',
     className

@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { FileText, ArrowRight } from 'lucide-react';
 import Card from '../common/Card';
 import StatusBadge from '../common/StatusBadge';
+import { useI18n } from '../../i18n';
 import './DocumentCard.css';
 
 const DocumentCard = ({ document }) => {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   return (
     <Card className="document-card" onClick={() => navigate(`/document/${document.id}`)}>
@@ -20,12 +22,13 @@ const DocumentCard = ({ document }) => {
       <div className="doc-card-body">
         <h3 className="doc-title">{document.name}</h3>
         <p className="doc-category">{document.category} • {document.version}</p>
+        {document.topic && <span className="doc-topic-chip">{t(`topic.${document.topic}`)}</span>}
       </div>
       
       <div className="doc-card-footer">
-        <span className="doc-pages">{document.pages} Halaman</span>
+        <span className="doc-pages">{t('docs.cardPages', { n: document.pages })}</span>
         <div className="doc-action">
-          Lihat Detail <ArrowRight size={16} />
+          {t('docs.cardDetail')} <ArrowRight size={16} />
         </div>
       </div>
     </Card>

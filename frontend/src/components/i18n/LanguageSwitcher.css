@@ -1,0 +1,42 @@
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 0 10px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.lang-switch:focus-within { border-color: var(--primary); box-shadow: var(--shadow-focus); }
+.lang-switch select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 14px 0 0;
+  cursor: pointer;
+  outline: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 5px) 55%, calc(100% - 1px) 55%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+.lang-switch.is-dark { background-color: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.75); }
+.lang-switch.is-dark select { color: #fff; }
+.lang-switch.is-dark option { color: #10233D; }
+
+/* Daftar pilihan bahasa: warna eksplisit agar terbaca di mode siang maupun malam */
+.lang-switch select { color-scheme: light dark; }
+.lang-switch option { background-color: #ffffff; color: #10233D; }
+:root[data-theme="dark"] .lang-switch select { color-scheme: dark; }
+:root[data-theme="dark"] .lang-switch option,
+:root[data-theme="dark"] .lang-switch.is-dark option { background-color: #16233a; color: #e8eef8; }
+:root[data-theme="light"] .lang-switch select { color-scheme: light; }

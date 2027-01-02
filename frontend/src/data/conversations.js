@@ -22,6 +22,6 @@ export const initialConversations = [
 export const mockRefusalMessage = {
   id: "msg-err",
   role: "assistant",
-  content: "Mohon maaf, JANGKAR tidak dapat menjumpai pedoman atau peraturan terkait hal tersebut di dalam kumpulan dokumen resmi Universitas. Silakan hubungi bagian kemahasiswaan atau fakultas masing-masing untuk panduan lebih lanjut.",
+  content: "Mohon maaf, Pandu tidak dapat menjumpai pedoman atau peraturan terkait hal tersebut di dalam kumpulan dokumen resmi Universitas. Silakan hubungi bagian kemahasiswaan atau fakultas masing-masing untuk panduan lebih lanjut.",
   isRefusal: true
 };

@@ -1,0 +1,12 @@
+.sk-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--radius-lg, 14px);
+  background: var(--surface, #fff); border: 1px solid var(--border, #e5e7eb); min-height: 120px; }
+.sk { border-radius: 8px; background: linear-gradient(90deg, var(--sk-a, #eef1f5) 25%, var(--sk-b, #f7f9fb) 50%, var(--sk-a, #eef1f5) 75%);
+  background-size: 200% 100%; animation: sk-shine 1.3s ease-in-out infinite; }
+.sk-poster { width: 100%; aspect-ratio: 4 / 5; max-height: 260px; border-radius: 10px; }
+.sk-line { height: 12px; }
+.sk-line.h-lg { height: 18px; }
+.w-40 { width: 40%; } .w-60 { width: 60%; } .w-75 { width: 75%; } .w-90 { width: 90%; }
+.sk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:root[data-theme="dark"] .sk { --sk-a: #1e2633; --sk-b: #273141; }
+@keyframes sk-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }

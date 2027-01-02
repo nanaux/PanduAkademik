@@ -1,5 +1,6 @@
 import React from 'react';
 import Badge from './Badge';
+import { tStatus } from '../../i18n';
 
 const StatusBadge = ({ status }) => {
   let badgeVariant = 'gray';
@@ -14,7 +15,7 @@ const StatusBadge = ({ status }) => {
     badgeVariant = 'error';
   }
 
-  return <Badge variant={badgeVariant}>{status}</Badge>;
+  return <Badge variant={badgeVariant}>{tStatus(status)}</Badge>;
 };
 
 export default StatusBadge;

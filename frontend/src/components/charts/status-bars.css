@@ -1,0 +1,114 @@
+/* Horizontal status bars - quiet, data-first. Muted status hues so the
+   numbers carry the weight, not the colour. */
+.sbars {
+  --sb-verified: #4f9e7e;
+  --sb-waiting: #c49a4a;
+  --sb-expired: #c26b6b;
+  --sb-revoked: #7c8696;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16, 16px);
+}
+
+:root[data-theme='dark'] .sbars {
+  --sb-verified: #5fae8d;
+  --sb-waiting: #c9a560;
+  --sb-expired: #c97a7a;
+  --sb-revoked: #8a94a3;
+}
+
+.sbars-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sbars-row {
+  display: grid;
+  grid-template-columns: 132px 1fr 72px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle, var(--border));
+}
+
+.sbars-row:first-child { padding-top: 4px; }
+
+.sbars-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.sbars-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.sbars-track {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-sunken, rgba(127, 127, 127, 0.12));
+  overflow: hidden;
+}
+
+.sbars-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.is-verified { background: var(--sb-verified); }
+.is-waiting { background: var(--sb-waiting); }
+.is-expired { background: var(--sb-expired); }
+.is-revoked { background: var(--sb-revoked); }
+
+.sbars-num {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sbars-num strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sbars-num span {
+  font-size: 12px;
+  color: var(--text-muted);
+  min-width: 32px;
+  text-align: right;
+}
+
+.sbars-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.sbars-foot strong {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .sbars-row { grid-template-columns: 1fr 64px; row-gap: 8px; }
+  .sbars-track { grid-column: 1 / -1; grid-row: 2; }
+}
+
