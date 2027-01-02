@@ -108,7 +108,7 @@ def main(run_id: int, use_ragas: bool):
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     print("CSV:", out)
     if get_settings().llm_provider != "openai":
-        print("PERINGATAN: LLM_PROVIDER=fake — angka ini hanya uji alur, bukan hasil evaluasi resmi.")
+        print("PERINGATAN: LLM_PROVIDER=fake - angka ini hanya uji alur, bukan hasil evaluasi resmi.")
 
 
 if __name__ == "__main__":

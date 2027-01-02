@@ -8,17 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: .   # ganti ke "jangkar-backend" bila backend ada di subfolder repo
+        working-directory: .   # ganti ke "Pandu-Backend" bila backend ada di subfolder repo
     services:
       postgres:
         image: pgvector/pgvector:pg16
         env:
-          POSTGRES_USER: jangkar
-          POSTGRES_PASSWORD: jangkar
-          POSTGRES_DB: jangkar_test
+          POSTGRES_USER: pandu
+          POSTGRES_PASSWORD: pandu
+          POSTGRES_DB: pandu_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U jangkar" --health-interval 5s --health-retries 10
+          --health-cmd "pg_isready -U pandu" --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,5 +30,5 @@ jobs:
         run: pytest -q
       - name: Test (PostgreSQL + pgvector + migrasi Alembic)
         env:
-          TEST_DATABASE_URL: postgresql+psycopg://jangkar:jangkar@localhost:5432/jangkar_test
+          TEST_DATABASE_URL: postgresql+psycopg://pandu:pandu@localhost:5432/pandu_test
         run: pytest -q

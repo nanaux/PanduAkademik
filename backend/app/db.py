@@ -5,6 +5,17 @@ from sqlalchemy.types import TypeDecorator
 from app.config import get_settings
 
 settings = get_settings()
+
+# Database versi lama (nama lama) -> pandu.db: dipindah otomatis sekali, data tetap utuh.
+_OLD_DB = "jang" + "kar.db"
+if settings.database_url == "sqlite:///./" + _OLD_DB:          # .env lama yang masih menyebut nama lama
+    settings.database_url = "sqlite:///./pandu.db"
+if settings.database_url == "sqlite:///./pandu.db":
+    import os
+    _old = _OLD_DB
+    if not os.path.exists("pandu.db") and os.path.exists(_old):
+        os.rename(_old, "pandu.db")
+
 connect_args = {"check_same_thread": False} if settings.database_url.startswith("sqlite") else {}
 engine = create_engine(settings.database_url, connect_args=connect_args, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)

@@ -7,9 +7,12 @@ import pytest
 
 TMP = tempfile.mkdtemp()
 os.environ.update(DATABASE_URL=os.environ.get("TEST_DATABASE_URL", f"sqlite:///{TMP}/test.db"), STORAGE_DIR=f"{TMP}/storage",
-                  ADMIN_EMAIL="admin@test.id", ADMIN_PASSWORD="rahasia",
+                  ADMIN_EMAIL="admin@test.id", ADMIN_PASSWORD="rahasia", DEFAULT_ADMIN_PASSWORD="sandi-uji-admin",
                   EMBEDDING_PROVIDER="fake", LLM_PROVIDER="fake", EMBEDDING_DIM="256",
-                  SIMILARITY_THRESHOLD="0.15", GROUNDING_THRESHOLD="0.5")
+                  SIMILARITY_THRESHOLD="0.15", GROUNDING_THRESHOLD="0.5",
+                  # tes lama menguji chat tanpa login; alur wajib-login diuji di test_student_login_required
+                  REQUIRE_STUDENT_LOGIN="false",
+                  ANSWER_CACHE_MINUTES="0", SEED_INFO_KAMPUS="false")   # cache diuji terpisah di test_answer_cache
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from fastapi.testclient import TestClient  # noqa: E402

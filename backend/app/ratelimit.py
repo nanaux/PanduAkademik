@@ -1,5 +1,5 @@
 """Pembatas laju sederhana (in-memory, per proses).
-IP hanya dipakai sementara di memori untuk menghitung jumlah request — TIDAK disimpan ke database/log,
+IP hanya dipakai sementara di memori untuk menghitung jumlah request - TIDAK disimpan ke database/log,
 sehingga tetap sesuai syarat charter "catatan jejak tidak memuat identitas pengguna".
 Catatan: bila nanti memakai >1 worker/server, ganti dengan Redis."""
 import threading
@@ -51,6 +51,13 @@ def chat_limit(request: Request):
 def login_limit(request: Request):
     s = get_settings()
     _check(f"login:{_client_ip(request)}", s.login_rate_per_15min, 900)
+
+
+def password_limit(request: Request):
+    """Ganti kata sandi memakai kuota yang sama dengan login, tapi kunci terpisah,
+    supaya menebak kata sandi lama lewat endpoint ini sama lambatnya."""
+    s = get_settings()
+    _check(f"password:{_client_ip(request)}", s.login_rate_per_15min, 900)
 
 
 def reset():

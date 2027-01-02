@@ -18,10 +18,11 @@ class TokenOut(BaseModel):
 class DocumentBase(BaseModel):
     name: str
     category: str = "Umum"
+    topic: str = "akademik"
     doc_number: str | None = None
     version: str = "V.1"
     year: int | None = None
-    origin: str = "Fakultas Teknik"
+    origin: str = "Universitas Negeri Padang"
     source_url: str | None = None
     description: str | None = None
     doc_type: DocType = DocType.REGULATION
@@ -34,6 +35,7 @@ class DocumentBase(BaseModel):
 class DocumentUpdate(BaseModel):
     name: str | None = None
     category: str | None = None
+    topic: str | None = None
     doc_number: str | None = None
     version: str | None = None
     year: int | None = None
@@ -56,8 +58,11 @@ class DocumentOut(DocumentBase):
     ingest_status: IngestStatus
     ingest_error: str | None
     file_url: str | None = None
+    file_type: str = "pdf"          # "pdf" | "docx" - Word tidak bisa dipratinjau di browser
     chunk_count: int = 0
     usable: bool = False
+    uploader_id: int | None = None
+    uploader_name: str | None = None
     verified_at: datetime | None
     created_at: datetime
     updated_at: datetime
@@ -65,6 +70,41 @@ class DocumentOut(DocumentBase):
 
 class StatusChange(BaseModel):
     note: str | None = None
+
+
+class DocumentStatusUpdate(BaseModel):
+    status: DocStatus = DocStatus.REVOKED
+    status_note: str | None = None
+    note: str | None = None
+
+
+class AdminUserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    email: str
+    name: str
+    role: str
+    is_active: bool
+    created_at: datetime
+    last_login_at: datetime | None = None
+
+
+class AdminUpdateIn(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=255)
+    email: str | None = Field(default=None, max_length=255)
+    role: str | None = None
+    is_active: bool | None = None
+
+
+class AdminPasswordIn(BaseModel):
+    password: str = Field(min_length=8, max_length=128)
+
+
+class AdminCreateIn(BaseModel):
+    name: str = Field(min_length=2, max_length=255)
+    email: str = Field(max_length=255)
+    password: str = Field(min_length=8, max_length=128)
+    role: str = Field(default="admin_akademik")
 
 
 class AskIn(BaseModel):
@@ -81,14 +121,17 @@ class Citation(BaseModel):
     quote: str
     score: float
     file_url: str | None
+    file_type: str = "pdf"
+    private: bool = False          # True = dari PDF yang diunggah mahasiswa, bukan dokumen resmi
 
 
 class AskOut(BaseModel):
-    log_id: int
+    log_id: int | None = None      # None untuk tanya-jawab dokumen pribadi (tidak dicatat)
     answer: str
     refused: bool
     refusal_reason: str | None = None
     citations: list[Citation] = []
+    events: list[dict] | None = None   # diisi untuk pertanyaan acara ("seminar terdekat?"): kartu Info Kampus
     latency_ms: int
 
 

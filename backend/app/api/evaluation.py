@@ -9,18 +9,18 @@ from app.db import get_db
 from app.models import EvalQuestion, EvalRun, User
 from app.rag.pipeline import RagConfig, answer_question
 from app.schemas import EvalQuestionIn, EvalQuestionOut, EvalRunIn
-from app.security import require_admin
+from app.security import require_eval_admin
 
 router = APIRouter(prefix="/api/eval", tags=["evaluasi"])
 
 
 @router.get("/questions", response_model=list[EvalQuestionOut])
-def list_q(db: Session = Depends(get_db), _: User = Depends(require_admin)):
+def list_q(db: Session = Depends(get_db), _: User = Depends(require_eval_admin)):
     return db.scalars(select(EvalQuestion).order_by(EvalQuestion.id)).all()
 
 
 @router.post("/questions", response_model=EvalQuestionOut, status_code=201)
-def add_q(body: EvalQuestionIn, db: Session = Depends(get_db), _: User = Depends(require_admin)):
+def add_q(body: EvalQuestionIn, db: Session = Depends(get_db), _: User = Depends(require_eval_admin)):
     q = EvalQuestion(**body.model_dump())
     db.add(q)
     db.commit()
@@ -28,7 +28,7 @@ def add_q(body: EvalQuestionIn, db: Session = Depends(get_db), _: User = Depends
 
 
 @router.delete("/questions/{qid}", status_code=204)
-def del_q(qid: int, db: Session = Depends(get_db), _: User = Depends(require_admin)):
+def del_q(qid: int, db: Session = Depends(get_db), _: User = Depends(require_eval_admin)):
     q = db.get(EvalQuestion, qid)
     if not q:
         raise HTTPException(404)
@@ -38,7 +38,7 @@ def del_q(qid: int, db: Session = Depends(get_db), _: User = Depends(require_adm
 
 @router.post("/questions/import")
 async def import_csv(file: UploadFile = File(...), db: Session = Depends(get_db),
-                     _: User = Depends(require_admin)):
+                     _: User = Depends(require_eval_admin)):
     """CSV kolom: question,expected_answer,should_refuse,expected_document_id,expected_page,expected_section,category"""
     text = (await file.read()).decode("utf-8-sig")
     n = 0
@@ -57,7 +57,7 @@ async def import_csv(file: UploadFile = File(...), db: Session = Depends(get_db)
 
 
 @router.post("/runs")
-def run_eval(body: EvalRunIn, db: Session = Depends(get_db), _: User = Depends(require_admin)):
+def run_eval(body: EvalRunIn, db: Session = Depends(get_db), _: User = Depends(require_eval_admin)):
     """Jalankan set evaluasi. Ubah parameter / matikan gerbang untuk uji ablasi."""
     cfg = RagConfig.default(top_k=body.top_k, similarity_threshold=body.similarity_threshold,
                             grounding_threshold=body.grounding_threshold,
@@ -68,7 +68,7 @@ def run_eval(body: EvalRunIn, db: Session = Depends(get_db), _: User = Depends(r
         raise HTTPException(409, "Set evaluasi kosong")
     results, refuse_ok, cite_ok, cite_n, lat = [], 0, 0, 0, []
     for q in qs:
-        r = answer_question(db, q.question, cfg)
+        r = answer_question(db, q.question, cfg, use_cache=False)   # evaluasi selalu memanggil model
         lat.append(r.latency_ms)
         refusal_correct = r.refused == q.should_refuse
         refuse_ok += refusal_correct
@@ -100,13 +100,13 @@ def run_eval(body: EvalRunIn, db: Session = Depends(get_db), _: User = Depends(r
 
 
 @router.get("/runs")
-def list_runs(db: Session = Depends(get_db), _: User = Depends(require_admin)):
+def list_runs(db: Session = Depends(get_db), _: User = Depends(require_eval_admin)):
     runs = db.scalars(select(EvalRun).order_by(EvalRun.created_at.desc())).all()
     return [{"id": r.id, "config": r.config, "summary": r.summary, "created_at": r.created_at} for r in runs]
 
 
 @router.get("/runs/{run_id}")
-def get_run(run_id: int, db: Session = Depends(get_db), _: User = Depends(require_admin)):
+def get_run(run_id: int, db: Session = Depends(get_db), _: User = Depends(require_eval_admin)):
     r = db.get(EvalRun, run_id)
     if not r:
         raise HTTPException(404)

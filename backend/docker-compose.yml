@@ -2,13 +2,13 @@ services:
   db:
     image: pgvector/pgvector:pg16
     environment:
-      POSTGRES_USER: jangkar
-      POSTGRES_PASSWORD: jangkar
-      POSTGRES_DB: jangkar
+      POSTGRES_USER: pandu
+      POSTGRES_PASSWORD: pandu
+      POSTGRES_DB: pandu
     volumes: [pgdata:/var/lib/postgresql/data]
     ports: ["5432:5432"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U jangkar"]
+      test: ["CMD-SHELL", "pg_isready -U pandu"]
       interval: 5s
       retries: 10
   api:
