@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Anchor, Home, MessageSquare, FileText, ScanText, Menu, X, Bell, User } from 'lucide-react';
+import { Compass, Home, MessageSquare, FileText, ScanText, Menu, X, Bell, User } from 'lucide-react';
 import './layout.css';
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
@@ -10,8 +10,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <NavLink to="/" className="logo">
-            <Anchor size={24} />
-            JANGKAR
+            <Compass size={24} />
+            Pandu
           </NavLink>
         </div>
         <nav className="sidebar-nav">
@@ -21,7 +21,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           </NavLink>
           <NavLink to="/assistant" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`} onClick={toggleSidebar}>
             <MessageSquare size={20} />
-            Asisten JANGKAR
+            Asisten Pandu
           </NavLink>
           {/* Using /dashboard for document as user didn't request a separate document list page, just Document Detail, but wait, 'Dokumen' was in the sidebar spec. Let's make it point to dashboard for now or a mockup */}
           <NavLink to="/dashboard" className={({ isActive }) => `nav-item`} onClick={toggleSidebar}>
@@ -41,9 +41,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
 const Header = ({ toggleSidebar }) => {
   const location = useLocation();
   
-  let title = "JANGKAR";
+  let title = "Pandu";
   if (location.pathname.startsWith('/dashboard')) title = "Dashboard";
-  else if (location.pathname.startsWith('/assistant')) title = "Asisten JANGKAR";
+  else if (location.pathname.startsWith('/assistant')) title = "Asisten Pandu";
   else if (location.pathname.startsWith('/ocr')) title = "OCR Dokumen";
   else if (location.pathname.startsWith('/source')) title = "Detail Sumber";
   else if (location.pathname.startsWith('/document')) title = "Detail Dokumen";

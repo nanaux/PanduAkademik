@@ -164,3 +164,47 @@
   font-size: 12px;
   color: var(--text-secondary);
 }
+
+.settings-hint {
+  display: block;
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.form-input[readonly] {
+  background-color: var(--secondary-light);
+  color: var(--text-secondary);
+}
+
+.settings-config {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-config > div {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 2fr;
+  gap: var(--space-16);
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.settings-config > div:last-child { border-bottom: none; }
+
+.settings-config dt {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.settings-config dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+@media (max-width: 560px) {
+  .settings-config > div { grid-template-columns: 1fr; gap: 2px; }
+}

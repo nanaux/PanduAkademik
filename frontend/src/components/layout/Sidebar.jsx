@@ -1,38 +1,57 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { MessageSquare, FileText, ScanText, LogOut, Menu, X, Plus, Settings, HelpCircle, MessageCircleQuestion } from 'lucide-react';
+import { MessageSquare, FileText, ScanText, LogOut, Menu, X, Plus, Settings, HelpCircle, MessageCircleQuestion, History, Megaphone } from 'lucide-react';
 import Button from '../common/Button';
+import { auth } from '../../api/client';
+import { listConversations, migrateLocalHistory } from '../../api/history';
 import './Sidebar.css';
+import { displayName } from '../../utils/greeting';
+import BrandMark from '../brand/BrandMark';
+import LanguageSwitcher from '../i18n/LanguageSwitcher';
+import ThemeSwitcher from '../theme/ThemeSwitcher';
+import { useI18n } from '../../i18n';
 
 const Sidebar = () => {
+  const { t } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   const [recentHistory, setRecentHistory] = useState([]);
   const navigate = useNavigate();
+  const user = auth.user;
+  const initials = (user?.name || t('common.student')).split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+
+  /* Signing out drops the session on this device; the chat history stays in
+     the account and reappears on the next sign-in, here or on another device. */
+  const signOut = () => {
+    auth.clear();
+    navigate('/', { replace: true });
+  };
 
   useEffect(() => {
-    const loadHistory = () => {
-      const history = JSON.parse(localStorage.getItem('jangkar_chats') || '[]');
-      setRecentHistory(history);
-    };
-    
-    loadHistory();
-    window.addEventListener('jangkar_history_update', loadHistory);
-    return () => window.removeEventListener('jangkar_history_update', loadHistory);
+    const loadHistory = () => listConversations()
+      .then(rows => setRecentHistory(rows.slice(0, 8)))
+      .catch(() => setRecentHistory([]));
+
+    /* Chats older versions kept only in this browser move into the account once. */
+    migrateLocalHistory().finally(loadHistory);
+    window.addEventListener('pandu_history_update', loadHistory);
+    return () => window.removeEventListener('pandu_history_update', loadHistory);
   }, []);
 
   const navItems = [
-    { name: 'Chat Asisten', path: '/assistant', icon: MessageSquare },
-    { name: 'FAQ', path: '/faq', icon: MessageCircleQuestion },
-    { name: 'Dokumen Resmi', path: '/documents', icon: FileText },
-    { name: 'OCR', path: '/ocr', icon: ScanText },
-    { name: 'Bantuan', path: '/help', icon: HelpCircle },
+    { name: t('nav.chat'), path: '/assistant', icon: MessageSquare },
+    { name: t('info.nav'), path: '/info', icon: Megaphone },
+    { name: t('nav.history'), path: '/riwayat', icon: History },
+    { name: t('nav.faq'), path: '/faq', icon: MessageCircleQuestion },
+    { name: t('nav.documents'), path: '/documents', icon: FileText },
+    { name: t('nav.ocr'), path: '/ocr', icon: ScanText },
+    { name: t('nav.help'), path: '/help', icon: HelpCircle },
   ];
 
   const toggleSidebar = () => setIsOpen(!isOpen);
 
   return (
     <>
-      <button className="mobile-menu-btn" onClick={toggleSidebar}>
+      <button className="mobile-menu-btn" onClick={toggleSidebar} aria-label={t('nav.openMenu')}>
         <Menu size={24} />
       </button>
 
@@ -40,8 +59,8 @@ const Sidebar = () => {
 
       <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
-          <div className="sidebar-logo">JANGKAR</div>
-          <button className="sidebar-close-btn" onClick={toggleSidebar}>
+          <div className="sidebar-logo"><BrandMark size={30} /> Pandu</div>
+          <button className="sidebar-close-btn" onClick={toggleSidebar} aria-label={t('nav.closeMenu')}>
             <X size={20} />
           </button>
         </div>
@@ -55,7 +74,7 @@ const Sidebar = () => {
             }} 
             icon={<Plus size={18} />}
           >
-            Chat Baru
+            {t('nav.newChat')}
           </Button>
         </div>
 
@@ -75,7 +94,7 @@ const Sidebar = () => {
           </nav>
 
           <div className="sidebar-section">
-            <span className="section-label">RIWAYAT</span>
+            <span className="section-label">{t('nav.recent')}</span>
             <div className="history-list">
               {recentHistory.map((hist) => (
                 <button 
@@ -91,25 +110,29 @@ const Sidebar = () => {
                 </button>
               ))}
               {recentHistory.length === 0 && (
-                <div style={{ padding: '0 16px', fontSize: '13px', color: 'var(--text-muted)' }}>Belum ada riwayat</div>
+                <div style={{ padding: '0 16px', fontSize: '13px', color: 'var(--text-muted)' }}>{t('nav.noHistory')}</div>
               )}
             </div>
           </div>
         </div>
 
         <div className="sidebar-footer">
+          <div className="sidebar-prefs">
+            <LanguageSwitcher className="sidebar-lang" />
+            <ThemeSwitcher />
+          </div>
           <div className="profile-section">
-            <div className="avatar">MA</div>
+            <div className="avatar">{initials}</div>
             <div className="profile-info">
-              <span className="profile-name">Mahasiswa</span>
-              <span className="profile-role">NIM:12345678</span>
+              <span className="profile-name">{displayName(user?.name) || t('common.student')}</span>
+              <span className="profile-role" title={user?.email}>{user?.email || t('nav.studentUnp')}</span>
             </div>
             
             <div className="profile-actions">
-              <button className="icon-btn" title="Pengaturan" onClick={() => { navigate('/settings'); setIsOpen(false); }}>
+              <button className="icon-btn" title={t('nav.settings')} aria-label={t('nav.settings')} onClick={() => { navigate('/settings'); setIsOpen(false); }}>
                 <Settings size={16} />
               </button>
-              <button className="icon-btn" title="Keluar" onClick={() => navigate('/login')}>
+              <button className="icon-btn" title={t('common.logout')} aria-label={t('common.logout')} onClick={signOut}>
                 <LogOut size={16} />
               </button>
             </div>

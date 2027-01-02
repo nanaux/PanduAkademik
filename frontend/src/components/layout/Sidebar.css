@@ -1,6 +1,6 @@
 .sidebar {
   width: 240px; /* Exact size requested */
-  background-color: #FFFFFF;
+  background-color: var(--surface);
   border-right: 1px solid var(--border);
   color: var(--text-primary);
   display: flex;
@@ -234,3 +234,19 @@
     display: block;
   }
 }
+
+/* Long names and emails truncate instead of pushing the action icons out. */
+.profile-info { min-width: 0; }
+.profile-name, .profile-role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sidebar-logo { display: inline-flex; align-items: center; gap: var(--space-8); font-family: var(--font-heading); }
+
+.mobile-menu-btn { top: calc(10px + env(safe-area-inset-top, 0px)); }
+.sidebar { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Pemilih bahasa di atas profil (desktop & laci menu HP) */
+.sidebar-lang { display: flex; width: 100%; margin: 0 0 var(--space-12, 12px); }
+.sidebar-lang select { flex: 1; }
+/* Bahasa + tema berdampingan di kaki sidebar */
+.sidebar-prefs { display: flex; gap: 8px; align-items: center; width: 100%; margin: 0 0 var(--space-12, 12px); }
+.sidebar-prefs .sidebar-lang { flex: 1; margin: 0; min-width: 0; }

@@ -7,3 +7,8 @@
   font-weight: 500;
   border: 1px solid var(--border);
 }
+
+.faq-question-cell { display: flex; align-items: flex-start; gap: var(--space-8); }
+.faq-question-cell svg { margin-top: 3px; }
+.faq-form-row { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-12); }
+.faq-form-row .form-input { width: 100%; }

@@ -18,7 +18,7 @@ export const DashboardLayout = ({ role = 'student' }) => {
             <div className="logo-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
             </div>
-            <span className="logo-text">JANGKAR</span>
+            <span className="logo-text">Pandu</span>
           </Link>
           {isAdmin && <span className="admin-badge">Admin</span>}
         </div>
@@ -107,7 +107,7 @@ export const DashboardLayout = ({ role = 'student' }) => {
         {/* Header */}
         <header className="dashboard-header">
           <div className="header-title-area">
-            <h1 className="header-title">{isAdmin ? 'Admin Dashboard' : 'JANGKAR Assistant'}</h1>
+            <h1 className="header-title">{isAdmin ? 'Admin Dashboard' : 'Asisten Pandu'}</h1>
             <div className="status-indicator">
               <span className="status-dot"></span>
               <span className="status-text">Sistem aktif</span>

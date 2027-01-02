@@ -12,12 +12,30 @@
   z-index: 50;
 }
 
-.admin-header-title {
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 600;
+/* Breadcrumb instead of a title, because every admin page already prints
+   its own heading - the header repeating it was wasted space. */
+.admin-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.admin-breadcrumb a {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.admin-breadcrumb a:hover { color: var(--primary); }
+
+.admin-breadcrumb span[aria-current] {
   color: var(--text-primary);
-  margin: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .admin-header-actions {
@@ -63,8 +81,11 @@
   cursor: pointer;
   padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-md);
-  transition: background-color 0.2s;
+  color: inherit;
+  transition: background-color var(--dur) var(--ease);
 }
+
+.admin-header-profile svg { color: var(--text-muted); }
 
 .admin-header-profile:hover {
   background-color: var(--secondary-light);
@@ -100,7 +121,32 @@
 }
 
 @media (max-width: 768px) {
-  .admin-header {
-    padding: 0 var(--space-16);
-  }
+  .admin-header { padding: 0 var(--space-16); }
+  .admin-profile-info { display: none; }
+  .admin-header-actions { gap: var(--space-8); }
+}
+
+.admin-notification-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--danger);
+  color: var(--text-on-primary);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  border: 2px solid var(--surface);
+  box-sizing: content-box;
+}
+
+/* Pemilih bahasa: nama lengkap di layar lebar, singkatan (ID/EN/中文) di layar sempit. */
+.admin-header-lang-compact { display: none; }
+@media (max-width: 720px) {
+  .admin-header-lang { display: none; }
+  .admin-header-lang-compact { display: inline-flex; }
 }

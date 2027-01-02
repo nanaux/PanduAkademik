@@ -1,0 +1,61 @@
+/* Dashboard: sapaan + pintasan di banner, kolom "Perlu Tindakan", garis waktu aktivitas. */
+.dash-page .dash-quick { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.dash-quick-btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 14px;
+  font-size: 13.5px; font-weight: 700; color: #fff; text-decoration: none;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); backdrop-filter: blur(6px);
+  transition: transform var(--dur, .18s) var(--ease, ease), background-color var(--dur, .18s) var(--ease, ease);
+}
+.dash-quick-btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .26); }
+.dash-quick-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: #fff; color: var(--pg-a, #2f7fd1); }
+.dash-quick-arrow { opacity: .7; transition: transform .18s ease; }
+.dash-quick-btn:hover .dash-quick-arrow { transform: translateX(3px); opacity: 1; }
+
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.dash-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+@media (max-width: 1100px) { .dash-grid { grid-template-columns: 1fr; } }
+
+.dash-count {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; margin-left: 6px;
+  border-radius: 999px; font-size: 12px; font-weight: 800; color: #fff; background: var(--danger, #e5546b); vertical-align: 2px;
+}
+.dash-todo-list { list-style: none; margin: 0; padding: 6px 0; }
+.dash-todo-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border); transition: background-color .15s ease; }
+.dash-todo-item:last-child { border-bottom: 0; }
+.dash-todo-item:hover { background: var(--surface-sunken); }
+.dash-todo-ic { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; }
+.dash-todo-ic.is-warn { color: #b7791f; background: color-mix(in srgb, #e9a23b 18%, transparent); }
+.dash-todo-ic.is-amber { color: #c05621; background: color-mix(in srgb, #ed8936 18%, transparent); }
+.dash-todo-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dash-todo-text strong { font-size: 13.5px; color: var(--text-primary); overflow-wrap: anywhere; }
+.dash-todo-text span { font-size: 12px; color: var(--text-muted); }
+.dash-todo-btn {
+  flex-shrink: 0; padding: 7px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; text-decoration: none; color: #fff;
+  background: linear-gradient(135deg, var(--pg-a, #2f7fd1), var(--pg-b, #12a594)); transition: transform .15s ease, filter .15s ease;
+}
+.dash-todo-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+.dash-allclear { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 30px 24px; }
+.dash-allclear-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: #0f8f5b; background: color-mix(in srgb, #18a66b 16%, transparent); }
+.dash-allclear strong { font-size: 15px; color: var(--text-primary); }
+.dash-allclear p { margin: 0; font-size: 12.5px; color: var(--text-muted); max-width: 30ch; }
+
+/* aktivitas sebagai garis waktu */
+.dash-timeline { position: relative; }
+.dash-timeline .admin-activity-item { position: relative; }
+.dash-timeline .admin-activity-item::before { content: ''; position: absolute; left: 33px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.dash-timeline .admin-activity-item:first-child::before { top: 50%; }
+.dash-timeline .admin-activity-item:last-child::before { bottom: 50%; }
+.dash-timeline .activity-avatar { position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--surface); }
+.dash-timeline .admin-activity-item { transition: background-color .15s ease; }
+.dash-timeline .admin-activity-item:hover { background: var(--surface-sunken); }
+
+.dash-page .spin-icon { animation: dash-spin .9s linear infinite; }
+@keyframes dash-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 720px) {
+  .dash-page .admin-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dash-page .admin-stat-card { padding: 14px; }
+  .dash-page .admin-stat-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .dash-page .admin-stat-badge { font-size: 10.5px; }
+}

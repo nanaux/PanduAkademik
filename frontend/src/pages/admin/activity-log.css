@@ -1,0 +1,397 @@
+/* ==========================================================================
+   LOG AKTIVITAS ADMIN (Pandu Enterprise Dark Navy Theme)
+   ========================================================================== */
+
+.activity-log-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20, 20px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Stat Cards */
+.activity-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .activity-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .activity-stats-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.activity-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.activity-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.activity-stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(125, 179, 238, 0.08);
+  color: var(--primary);
+  border: 1px solid rgba(125, 179, 238, 0.2);
+  flex-shrink: 0;
+}
+
+.activity-stat-value {
+  font-size: 17px;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.activity-stat-unit {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-left: 2px;
+}
+
+.activity-stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Filter Toolbar */
+.activity-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12, 12px);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.activity-filter-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+}
+
+.activity-search-wrap {
+  position: relative;
+  min-width: 260px;
+  flex: 1;
+  max-width: 380px;
+}
+
+.activity-search-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.activity-search-input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: 13.5px;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.activity-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(125, 179, 238, 0.15);
+}
+
+.activity-select {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.activity-select:focus {
+  border-color: var(--primary);
+}
+
+.activity-select option {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+/* Action Badges */
+.activity-action-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.activity-action-badge.upload,
+.activity-action-badge.verify {
+  background: rgba(125, 179, 238, 0.1);
+  color: var(--primary);
+  border-color: rgba(125, 179, 238, 0.25);
+}
+
+.activity-action-badge.revoke {
+  background: rgba(240, 122, 122, 0.1);
+  color: var(--danger);
+  border-color: rgba(240, 122, 122, 0.25);
+}
+
+.activity-action-badge.info {
+  background: rgba(232, 181, 74, 0.1);
+  color: var(--warning, #e8b54a);
+  border-color: rgba(232, 181, 74, 0.25);
+}
+
+.activity-action-badge.faq {
+  background: rgba(125, 179, 238, 0.08);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.activity-action-badge.auth {
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+}
+
+/* Admin Cell */
+.activity-admin-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.activity-admin-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+}
+
+.activity-admin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.activity-admin-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.activity-admin-role {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Live Real-time Indicator */
+.live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-tint);
+  border: 1px solid var(--success-border);
+  padding: 3px 9px;
+  border-radius: 9999px;
+  margin-left: 12px;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--success);
+  box-shadow: 0 0 0 2px var(--success-border);
+  animation: live-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+.log-relative-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(125, 179, 238, 0.08);
+  border: 1px solid rgba(125, 179, 238, 0.18);
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Penyegaran warna: tiap jenis aksi punya warna sendiri (bukan abu-abu).
+   ========================================================================== */
+.activity-log-page { --a-upload: #2F7FD1; --a-verify: #18A66B; --a-revoke: #E5546B; --a-info: #E9A23B; --a-faq: #7C5CE0; --a-eval: #D9468F; --a-auth: #1FA2D9; }
+
+.admin-app-layout .activity-action-badge {
+  --ab: var(--a-auth);
+  background: color-mix(in srgb, var(--ab) 14%, var(--surface));
+  color: color-mix(in srgb, var(--ab) 78%, var(--text-primary));
+  border: 1px solid color-mix(in srgb, var(--ab) 34%, transparent);
+  padding: 4px 11px;
+  font-weight: 700;
+}
+.admin-app-layout .activity-action-badge.upload { --ab: var(--a-upload); }
+.admin-app-layout .activity-action-badge.verify { --ab: var(--a-verify); }
+.admin-app-layout .activity-action-badge.revoke { --ab: var(--a-revoke); }
+.admin-app-layout .activity-action-badge.info   { --ab: var(--a-info); }
+.admin-app-layout .activity-action-badge.faq    { --ab: var(--a-faq); }
+.admin-app-layout .activity-action-badge.eval   { --ab: var(--a-eval); }
+.admin-app-layout .activity-action-badge.auth   { --ab: var(--a-auth); }
+
+/* Garis warna di kiri tiap baris + hover berwarna sesuai jenis aksi */
+.admin-app-layout .admin-table tbody tr.log-row { --rc: var(--a-auth); box-shadow: inset 4px 0 0 var(--rc); }
+.admin-app-layout .admin-table tbody tr.log-row.is-upload { --rc: var(--a-upload); }
+.admin-app-layout .admin-table tbody tr.log-row.is-verify { --rc: var(--a-verify); }
+.admin-app-layout .admin-table tbody tr.log-row.is-revoke { --rc: var(--a-revoke); }
+.admin-app-layout .admin-table tbody tr.log-row.is-info   { --rc: var(--a-info); }
+.admin-app-layout .admin-table tbody tr.log-row.is-faq    { --rc: var(--a-faq); }
+.admin-app-layout .admin-table tbody tr.log-row.is-eval   { --rc: var(--a-eval); }
+.admin-app-layout .admin-table tbody tr.log-row:hover {
+  background: color-mix(in srgb, var(--rc) 8%, transparent);
+  box-shadow: inset 6px 0 0 var(--rc);
+}
+
+.admin-app-layout .activity-admin-avatar {
+  --av: var(--pg-b);
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--av), color-mix(in srgb, var(--av) 62%, #000));
+  color: #fff;
+  border: 2px solid var(--surface);
+  box-shadow: 0 6px 12px -6px var(--av);
+}
+.admin-app-layout .activity-admin-role {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--av, var(--pg-b)) 12%, transparent);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.admin-app-layout .activity-admin-cell { --av: var(--pg-b); }
+
+.admin-app-layout .log-relative-pill {
+  background: color-mix(in srgb, var(--hue-teal) 15%, transparent);
+  border-color: color-mix(in srgb, var(--hue-teal) 35%, transparent);
+  color: color-mix(in srgb, var(--hue-teal) 80%, var(--text-primary));
+}
+
+/* Pencarian & filter */
+.admin-app-layout .activity-search-input,
+.admin-app-layout .activity-select { border-radius: 12px; background: var(--surface-sunken); }
+.admin-app-layout .activity-search-wrap svg { color: var(--pg-b); }
+
+/* status "terputus" pada pil Live */
+.live-status-pill.is-offline { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+.live-status-pill.is-offline .live-dot { background: var(--danger); animation: none; }
+
+/* ==========================================================================
+   Jendela (pop-up) Log Aktivitas: melayang di tengah layar, tidak ikut halaman
+   ========================================================================== */
+.al-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(10, 20, 40, .55); backdrop-filter: blur(3px);
+  animation: al-fade .18s ease;
+}
+.al-modal {
+  width: 100%; max-width: 520px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 18px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .5);
+  animation: al-pop .22s cubic-bezier(.2, .8, .2, 1);
+}
+.al-modal-sm { max-width: 400px; }
+@keyframes al-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes al-pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.al-modal .modal-header { padding: 18px 22px; }
+.al-warn { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; font-weight: 600; color: var(--danger); }
+
+.al-btn {
+  appearance: none; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
+  padding: 10px 20px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-primary);
+  transition: transform .15s ease, background-color .15s ease, opacity .15s ease;
+}
+.al-btn:hover:not(:disabled) { background: var(--surface-sunken); transform: translateY(-1px); }
+.al-btn:disabled { opacity: .6; cursor: not-allowed; }
+.al-btn-primary { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--pg-a, #7c5ce0), var(--pg-b, #2f7fd1)); }
+.al-btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--pg-a, #7c5ce0), var(--pg-b, #2f7fd1)); filter: brightness(1.08); }
+.al-btn-danger { color: #fff; border-color: transparent; background: var(--danger); }
+.al-btn-danger:hover:not(:disabled) { background: var(--danger); filter: brightness(1.08); }
+
+/* Pilih baris untuk dihapus */
+.al-check { width: 16px; height: 16px; cursor: pointer; accent-color: var(--primary); }
+.al-check:disabled { cursor: not-allowed; opacity: .35; }
+.log-row.is-picked td { background: color-mix(in srgb, var(--danger) 7%, transparent); }
+.al-selection-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 16px; border-radius: 14px;
+  font-size: 13.5px; color: var(--text-primary);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
+  animation: al-fade .18s ease;
+}
+.al-selection-actions { margin-left: auto; display: inline-flex; gap: 8px; }
+.al-selection-actions .al-btn { padding: 7px 14px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
+.al-preview { margin: 0; font-size: 13.5px; color: var(--text-secondary); }
+.al-preview strong { color: var(--danger); }

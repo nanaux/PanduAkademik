@@ -1,4 +1,5 @@
 import React from 'react';
+import NotificationBell from '../notifications/NotificationBell';
 import './TopHeader.css';
 
 const TopHeader = ({ title, action }) => {
@@ -7,11 +8,10 @@ const TopHeader = ({ title, action }) => {
       <div className="header-left">
         <h1 className="header-page-title">{title}</h1>
       </div>
-      {action && (
-        <div className="header-right">
-          {action}
-        </div>
-      )}
+      <div className="header-right">
+        {action}
+        <NotificationBell />
+      </div>
     </header>
   );
 };

@@ -1,3 +1,4 @@
+import { limitHint } from '../../config/uploads';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Upload, Save } from 'lucide-react';
@@ -23,7 +24,7 @@ export const AddDocument = () => {
           </Link>
           <div>
             <h2>Tambah Dokumen Baru</h2>
-            <p className="admin-subtitle">Unggah dokumen resmi untuk diindeks oleh sistem JANGKAR.</p>
+            <p className="admin-subtitle">Unggah dokumen resmi untuk diindeks oleh sistem Pandu.</p>
           </div>
         </div>
       </div>
@@ -56,7 +57,7 @@ export const AddDocument = () => {
               >
                 <Upload size={32} className="text-muted mb-4" />
                 <p className="font-medium text-main mb-1">Pilih berkas atau seret ke sini</p>
-                <p className="text-sm text-muted mb-4">PDF, maksimal 20MB</p>
+                <p className="text-sm text-muted mb-4">{limitHint('document')}</p>
                 <Button variant="outline" type="button">Pilih Berkas</Button>
               </div>
             </div>

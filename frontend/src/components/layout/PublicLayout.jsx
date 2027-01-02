@@ -12,7 +12,7 @@ export const PublicLayout = () => {
             <div className="logo-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
             </div>
-            <span className="logo-text">JANGKAR</span>
+            <span className="logo-text">Pandu</span>
           </Link>
           <nav className="public-nav">
             <Link to="/">Beranda</Link>
@@ -43,19 +43,19 @@ export const PublicLayout = () => {
               <div className="logo-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
               </div>
-              <span className="logo-text">JANGKAR</span>
+              <span className="logo-text">Pandu</span>
             </div>
             <p className="footer-desc">
               Asisten Informasi akademik resmi Universitas Negeri Padang berbasis teknologi RAG.
             </p>
             <p className="footer-copyright">
-              © 2026 JANGKAR — Universitas Negeri Padang.
+              © 2026 Pandu | Universitas Negeri Padang.
             </p>
           </div>
           <div className="footer-col">
             <h4 className="footer-heading">Navigasi</h4>
             <Link to="/">Beranda</Link>
-            <Link to="#tentang">Tentang JANGKAR</Link>
+            <Link to="#tentang">Tentang Pandu</Link>
             <Link to="#cara-kerja">Cara Kerja</Link>
             <Link to="#dokumen">Dokumen Resmi</Link>
             <Link to="#faq">FAQ</Link>

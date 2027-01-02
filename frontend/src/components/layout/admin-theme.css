@@ -1,0 +1,485 @@
+/* ==========================================================================
+   TEMA ADMIN PANDU
+   Lapisan visual bersama untuk seluruh halaman admin: banner halaman berwarna
+   (tiap halaman punya warna sendiri lewat --pg-a / --pg-b), sidebar gelap
+   bergradasi dengan ikon berwarna, kartu & tabel yang hidup saat disentuh.
+   Dimuat terakhir oleh AdminLayout; selector diawali .admin-app-layout supaya
+   menang atas CSS tiap halaman tanpa !important.
+   ========================================================================== */
+
+.admin-app-layout {
+  --pg-a: #123B66;      /* warna banner (awal) */
+  --pg-b: #2F7FD1;      /* warna banner (akhir) */
+  --pg-glow: #7DB3EE;
+  --hue-blue: #2F7FD1;
+  --hue-teal: #12A594;
+  --hue-amber: #E9A23B;
+  --hue-rose: #E5546B;
+  --hue-violet: #7C5CE0;
+  --hue-green: #18A66B;
+  --hue-sky: #1FA2D9;
+  --card-shadow: 0 1px 2px rgba(16, 35, 61, .05), 0 8px 24px -12px rgba(16, 35, 61, .18);
+  --card-shadow-hover: 0 2px 4px rgba(16, 35, 61, .06), 0 18px 36px -14px rgba(16, 35, 61, .30);
+  background:
+    radial-gradient(900px 420px at 100% -80px, rgba(47, 127, 209, .10), transparent 70%),
+    radial-gradient(700px 380px at 0% 100%, rgba(18, 165, 148, .07), transparent 70%),
+    var(--background);
+}
+
+/* Warna banner per halaman (diisi AdminLayout lewat data-page). */
+.admin-app-layout [data-page="dashboard"]  { --pg-a: #0F3D74; --pg-b: #2F7FD1; --pg-glow: #8CC4FF; }
+.admin-app-layout [data-page="aktivitas"]  { --pg-a: #3B2A9B; --pg-b: #7C5CE0; --pg-glow: #C3B2FF; }
+.admin-app-layout [data-page="registri"]   { --pg-a: #0B5C63; --pg-b: #12A594; --pg-glow: #7FE8D6; }
+.admin-app-layout [data-page="ocr"]        { --pg-a: #0E4E7A; --pg-b: #1FA2D9; --pg-glow: #9BE0FF; }
+.admin-app-layout [data-page="validasi"]   { --pg-a: #0F5B3F; --pg-b: #18A66B; --pg-glow: #8DEBBE; }
+.admin-app-layout [data-page="info"]       { --pg-a: #B4430F; --pg-b: #F08A2B; --pg-glow: #FFD29A; }
+.admin-app-layout [data-page="evaluasi"]   { --pg-a: #3730A3; --pg-b: #D9468F; --pg-glow: #FFB3D6; }
+.admin-app-layout [data-page="multi-admin"]{ --pg-a: #4C1D95; --pg-b: #9B5CE0; --pg-glow: #D9B8FF; }
+.admin-app-layout [data-page="faq"]        { --pg-a: #0C4A8C; --pg-b: #3B9BE8; --pg-glow: #A8D6FF; }
+.admin-app-layout [data-page="laporan"]    { --pg-a: #9F1239; --pg-b: #E5546B; --pg-glow: #FFB0BC; }
+.admin-app-layout [data-page="pengaturan"] { --pg-a: #1E3A5F; --pg-b: #5B7FA8; --pg-glow: #BCD3EC; }
+
+:root[data-theme="dark"] .admin-app-layout {
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .5);
+  --card-shadow-hover: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 36px -14px rgba(0, 0, 0, .65);
+}
+
+/* --------------------------------------------------------------------------
+   BANNER HALAMAN
+   -------------------------------------------------------------------------- */
+.admin-app-layout .admin-page-container > .admin-page-header-row:not(.evaluasi-table-header-row),
+.admin-app-layout .admin-page-container > .admin-page-header:first-child,
+.admin-app-layout .admin-page-container > .pg-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-20);
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 28px 32px;
+  border-radius: 20px;
+  color: #fff;
+  background:
+    radial-gradient(520px 220px at 88% -10%, color-mix(in srgb, var(--pg-glow) 55%, transparent), transparent 70%),
+    radial-gradient(380px 200px at 8% 130%, color-mix(in srgb, var(--pg-glow) 30%, transparent), transparent 70%),
+    linear-gradient(120deg, var(--pg-a), var(--pg-b));
+  box-shadow: 0 18px 40px -22px var(--pg-a), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+/* Pola titik halus + lingkaran dekoratif */
+.admin-app-layout .admin-page-container > .admin-page-header-row:not(.evaluasi-table-header-row)::before,
+.admin-app-layout .admin-page-container > .admin-page-header:first-child::before,
+.admin-app-layout .admin-page-container > .pg-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 100%);
+  mask-image: linear-gradient(100deg, transparent 30%, #000 100%);
+}
+
+.admin-app-layout .admin-page-container > .admin-page-header-row:not(.evaluasi-table-header-row)::after,
+.admin-app-layout .admin-page-container > .admin-page-header:first-child::after,
+.admin-app-layout .admin-page-container > .pg-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -60px;
+  bottom: -90px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 38px solid rgba(255, 255, 255, .08);
+  animation: pg-float 9s ease-in-out infinite;
+}
+
+@keyframes pg-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-14px) scale(1.04); }
+}
+
+.admin-app-layout .admin-page-container > .admin-page-header-row .admin-page-header,
+.admin-app-layout .admin-page-container > .pg-hero .admin-page-header {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 340px;
+}
+
+.admin-app-layout .admin-page-container > .admin-page-header-row h2,
+.admin-app-layout .admin-page-container > .admin-page-header:first-child h2,
+.admin-app-layout .admin-page-container > .pg-hero h2 {
+  color: #fff;
+  font-size: clamp(22px, 2.6vw, 30px);
+  letter-spacing: -.01em;
+  margin: 0 0 6px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .18);
+}
+
+.admin-app-layout .admin-page-container > .admin-page-header-row .subtitle,
+.admin-app-layout .admin-page-container > .admin-page-header:first-child .subtitle,
+.admin-app-layout .admin-page-container > .pg-hero .subtitle {
+  color: rgba(255, 255, 255, .86);
+  max-width: 62ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* Tombol di atas banner: kaca bening / putih */
+.admin-app-layout .admin-page-container > .admin-page-header-row .admin-header-actions {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-app-layout .admin-page-container > .admin-page-header-row .admin-btn-primary,
+.admin-app-layout .admin-page-container > .admin-page-header-row .ik-sync-btn,
+.admin-app-layout .admin-page-container > .pg-hero .admin-btn-primary {
+  background: #fff;
+  color: var(--pg-a);
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .45);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.admin-app-layout .admin-page-container > .admin-page-header-row .admin-btn-primary:hover,
+.admin-app-layout .admin-page-container > .admin-page-header-row .ik-sync-btn:hover:not(:disabled) {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -12px rgba(0, 0, 0, .5);
+}
+
+.admin-app-layout .admin-page-container > .admin-page-header-row .admin-btn-sm {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.admin-app-layout .admin-page-container > .admin-page-header-row .admin-btn-sm:hover:not(:disabled) {
+  background: rgba(255, 255, 255, .28);
+  transform: translateY(-1px);
+}
+
+.admin-app-layout .admin-page-container > .admin-page-header-row .admin-search-input,
+.admin-app-layout .admin-page-container > .admin-page-header-row .admin-filter-dropdown {
+  background: rgba(255, 255, 255, .95);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, .5);
+}
+
+.admin-app-layout .live-status-pill {
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .4);
+}
+.admin-app-layout .live-status-pill .live-dot { background: #5CF2A8; box-shadow: 0 0 0 3px rgba(92, 242, 168, .3); }
+
+/* --------------------------------------------------------------------------
+   SIDEBAR
+   -------------------------------------------------------------------------- */
+.admin-app-layout .admin-sidebar {
+  background:
+    radial-gradient(420px 260px at 0% 0%, rgba(47, 127, 209, .35), transparent 70%),
+    radial-gradient(360px 260px at 100% 100%, rgba(18, 165, 148, .22), transparent 70%),
+    linear-gradient(180deg, #0B2947 0%, #0A2038 100%);
+  border-right: none;
+  color: #D7E4F3;
+  box-shadow: 8px 0 32px -18px rgba(8, 24, 48, .6);
+}
+
+.admin-app-layout .admin-sidebar-header { border-bottom-color: rgba(255, 255, 255, .08); height: 76px; }
+.admin-app-layout .admin-sidebar-title { color: #fff; font-size: 20px; letter-spacing: .01em; }
+.admin-app-layout .admin-sidebar-sub { color: #8FB0D4; }
+.admin-app-layout .admin-sidebar-mark { background: transparent; }
+
+.admin-app-layout .admin-sidebar-group-label { color: #6F93BA; letter-spacing: .14em; }
+
+.admin-app-layout .admin-sidebar-item {
+  color: #C3D5EA;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+/* Ikon dalam kotak berwarna; warna per menu lewat --ic */
+.admin-app-layout .admin-sidebar-item .sb-ic {
+  --ic: var(--hue-blue);
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--ic);
+  background: color-mix(in srgb, var(--ic) 18%, transparent);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.admin-app-layout .admin-sidebar-item .sb-ic svg { color: inherit; }
+
+.admin-app-layout .admin-sidebar-item:hover {
+  background: rgba(255, 255, 255, .07);
+  color: #fff;
+  transform: translateX(2px);
+}
+.admin-app-layout .admin-sidebar-item:hover .sb-ic { transform: scale(1.08) rotate(-4deg); }
+.admin-app-layout .admin-sidebar-item:hover svg { color: inherit; }
+
+.admin-app-layout .admin-sidebar-item.active {
+  background: linear-gradient(90deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04));
+  color: #fff;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.admin-app-layout .admin-sidebar-item.active .sb-ic {
+  background: var(--ic);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px var(--ic);
+}
+.admin-app-layout .admin-sidebar-item.active::before { background: var(--ic, var(--accent)); left: -12px; width: 4px; height: 24px; }
+.admin-app-layout .admin-sidebar-item.active svg { color: inherit; }
+.admin-app-layout .admin-sidebar-item:focus-visible { outline-color: #fff; }
+
+.admin-app-layout .admin-sidebar-footer { border-top-color: rgba(255, 255, 255, .08); }
+.admin-app-layout .admin-sidebar-user {
+  margin: 0 0 4px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+.admin-app-layout .admin-sidebar-user-avatar {
+  background: linear-gradient(135deg, var(--hue-amber), var(--hue-rose));
+  color: #fff;
+  box-shadow: 0 6px 14px -6px var(--hue-rose);
+}
+.admin-app-layout .admin-sidebar-user-text strong { color: #fff; }
+.admin-app-layout .admin-sidebar-user-text span { color: #8FB0D4; }
+.admin-app-layout .admin-sidebar-footer .as-button:hover { background: rgba(229, 84, 107, .18); color: #FFC9D1; }
+.admin-app-layout .admin-sidebar-footer .as-button .sb-ic { --ic: var(--hue-rose); }
+
+.admin-app-layout .admin-sidebar-badge {
+  margin-left: auto;
+  background: var(--hue-rose);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(229, 84, 107, .25);
+}
+
+/* --------------------------------------------------------------------------
+   HEADER ATAS
+   -------------------------------------------------------------------------- */
+.admin-app-layout .admin-header {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  height: 64px;
+  margin: 0;
+}
+.admin-app-layout .admin-breadcrumb span[aria-current] {
+  color: var(--pg-a);
+  background: color-mix(in srgb, var(--pg-b) 12%, transparent);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+:root[data-theme="dark"] .admin-app-layout .admin-breadcrumb span[aria-current] { color: var(--pg-glow); }
+.admin-app-layout .admin-profile-avatar {
+  background: linear-gradient(135deg, var(--pg-b), var(--pg-a));
+  color: #fff;
+}
+.admin-app-layout .admin-header-profile:hover,
+.admin-app-layout .admin-header-notification:hover { background: color-mix(in srgb, var(--pg-b) 12%, transparent); }
+
+.admin-app-layout .admin-main-content-container {
+  max-width: 1280px;
+  padding: 24px 32px 48px;
+}
+
+/* --------------------------------------------------------------------------
+   KARTU STATISTIK (dashboard & log aktivitas)
+   Warna ikon bergilir biru, hijau, kuning, mawar, ungu.
+   -------------------------------------------------------------------------- */
+.admin-app-layout .admin-stat-card,
+.admin-app-layout .activity-stat-card {
+  --c: var(--hue-blue);
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--c) 7%, var(--surface)), var(--surface) 70%);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.admin-app-layout .admin-stat-card::before,
+.admin-app-layout .activity-stat-card::before {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, #fff));
+}
+.admin-app-layout .admin-stat-card:hover,
+.admin-app-layout .activity-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: color-mix(in srgb, var(--c) 45%, var(--border));
+}
+.admin-app-layout .admin-stat-grid > :nth-child(1), .admin-app-layout .activity-stats-row > :nth-child(1) { --c: var(--hue-blue); }
+.admin-app-layout .admin-stat-grid > :nth-child(2), .admin-app-layout .activity-stats-row > :nth-child(2) { --c: var(--hue-green); }
+.admin-app-layout .admin-stat-grid > :nth-child(3), .admin-app-layout .activity-stats-row > :nth-child(3) { --c: var(--hue-amber); }
+.admin-app-layout .admin-stat-grid > :nth-child(4), .admin-app-layout .activity-stats-row > :nth-child(4) { --c: var(--hue-violet); }
+.admin-app-layout .admin-stat-grid > :nth-child(5) { --c: var(--hue-rose); }
+.admin-app-layout .admin-stat-grid > :nth-child(6) { --c: var(--hue-teal); }
+
+.admin-app-layout .admin-stat-icon-wrap,
+.admin-app-layout .activity-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #000));
+  box-shadow: 0 10px 18px -10px var(--c);
+}
+.admin-app-layout .admin-stat-card:hover .admin-stat-icon-wrap { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #000)); transform: rotate(-6deg) scale(1.06); }
+.admin-app-layout .admin-stat-icon-wrap { transition: transform var(--dur) var(--ease); }
+.admin-app-layout .admin-stat-value,
+.admin-app-layout .activity-stat-value { font-size: 28px; font-weight: 800; letter-spacing: -.02em; color: var(--text-primary); }
+.admin-app-layout .admin-stat-card .admin-stat-badge.neutral {
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border-color: transparent;
+  color: color-mix(in srgb, var(--c) 80%, var(--text-primary));
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   KARTU UMUM, TABEL, FILTER
+   -------------------------------------------------------------------------- */
+.admin-app-layout .admin-dashboard-card,
+.admin-app-layout .admin-table-container,
+.admin-app-layout .ik-add,
+.admin-app-layout .settings-content,
+.admin-app-layout .registri-filter-toolbar,
+.admin-app-layout .activity-filter-bar {
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+.admin-app-layout .activity-filter-bar,
+.admin-app-layout .registri-filter-toolbar {
+  background: var(--surface);
+  padding: 12px 14px;
+}
+
+.admin-app-layout .admin-table-container { overflow: hidden; background: var(--surface); }
+.admin-app-layout .admin-table thead th {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pg-b) 9%, var(--surface)), color-mix(in srgb, var(--pg-b) 4%, var(--surface)));
+  color: color-mix(in srgb, var(--pg-a) 70%, var(--text-secondary));
+  font-size: 11.5px;
+  letter-spacing: .07em;
+  border-bottom: 2px solid color-mix(in srgb, var(--pg-b) 28%, var(--border-subtle));
+}
+:root[data-theme="dark"] .admin-app-layout .admin-table thead th { color: var(--pg-glow); }
+.admin-app-layout .admin-table tbody tr { transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.admin-app-layout .admin-table tbody tr:hover {
+  background: color-mix(in srgb, var(--pg-b) 7%, transparent);
+  box-shadow: inset 3px 0 0 var(--pg-b);
+}
+
+.admin-app-layout .action-btn {
+  border-radius: 10px;
+  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.admin-app-layout .action-btn:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--pg-b) 14%, transparent);
+  color: var(--pg-b);
+}
+
+/* Kolom/ikon fokus & input */
+.admin-app-layout .activity-search-input:focus,
+.admin-app-layout .activity-select:focus,
+.admin-app-layout .form-input:focus {
+  border-color: var(--pg-b);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pg-b) 22%, transparent);
+}
+
+/* Tombol utama di luar banner */
+.admin-app-layout .admin-btn-primary {
+  background: linear-gradient(135deg, var(--pg-b), var(--pg-a));
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 20px -12px var(--pg-a);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.admin-app-layout .admin-btn-primary:hover {
+  background: linear-gradient(135deg, var(--pg-b), var(--pg-a));
+  transform: translateY(-2px);
+  box-shadow: 0 16px 26px -14px var(--pg-a);
+}
+
+/* Banner info/sukses/peringatan */
+.admin-app-layout .admin-banner { border-radius: 14px; box-shadow: var(--card-shadow); }
+
+/* Chip kategori */
+.admin-app-layout .registri-topic-chip,
+.admin-app-layout .ik-chip { font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   Gerak: hormati preferensi pengguna
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .admin-app-layout .admin-page-container > .admin-page-header-row::after,
+  .admin-app-layout .admin-page-container > .admin-page-header:first-child::after,
+  .admin-app-layout .admin-page-container > .pg-hero::after { animation: none; }
+  .admin-app-layout * { transition-duration: .01ms !important; }
+}
+
+@media (max-width: 768px) {
+  .admin-app-layout .admin-page-container > .admin-page-header-row:not(.evaluasi-table-header-row),
+  .admin-app-layout .admin-page-container > .admin-page-header:first-child,
+  .admin-app-layout .admin-page-container > .pg-hero { padding: 20px 18px; border-radius: 16px; }
+  .admin-app-layout .admin-main-content-container { padding: 16px 14px 40px; }
+}
+
+/* Susunan vertikal seragam untuk semua halaman (sebelumnya hanya dashboard yang punya). */
+.admin-app-layout .admin-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.admin-app-layout .admin-page-container > .admin-page-header-row:not(.evaluasi-table-header-row) { margin-bottom: 0; }
+.admin-app-layout .activity-admin-role { white-space: nowrap; }
+.admin-app-layout .admin-page-container > .pg-hero { min-height: 112px; }
+
+/* Input form di panel admin (sebelumnya memakai gaya bawaan browser) */
+.admin-app-layout .form-input,
+.admin-app-layout .ik-field select,
+.admin-app-layout .ik-field input {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  font: inherit;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.admin-app-layout .form-input:hover { border-color: color-mix(in srgb, var(--pg-b) 45%, var(--border)); }
+.admin-app-layout .form-input:focus { outline: none; background: var(--surface); }
+
+/* Banner halaman: judul saja. Penjelasan fitur disembunyikan; hanya info yang berubah-ubah
+   (mis. "1 dokumen perlu OCR", waktu pembaruan) ditandai .is-live dan tetap tampil. */
+.admin-app-layout .admin-page-container > .admin-page-header-row .subtitle:not(.is-live),
+.admin-app-layout .admin-page-container > .admin-page-header:first-child .subtitle:not(.is-live) { display: none; }

@@ -13,7 +13,7 @@ export const DocumentRegistry = () => {
       <div className="admin-header">
         <div>
           <h2>Dokumen Resmi</h2>
-          <p className="admin-subtitle">Kelola basis data dokumen untuk RAG JANGKAR.</p>
+          <p className="admin-subtitle">Kelola basis data dokumen untuk RAG Pandu.</p>
         </div>
         <Link to="/admin/documents/add">
           <Button variant="primary" icon={<FilePlus size={16} />}>Tambah Dokumen</Button>

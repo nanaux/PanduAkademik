@@ -24,3 +24,6 @@
 }
 
 /* Page inner containers handles max-widths where necessary */
+
+/* Mobile browsers: use the visible viewport so bars don't hide the composer. */
+@supports (height: 100dvh) { .app-layout { height: 100dvh; } }

@@ -25,9 +25,16 @@
   gap: var(--space-12);
 }
 
-@media (max-width: 768px) {
+/* Same breakpoint as the sidebar's menu button (Sidebar.css), so tablets keep the title clear of it. */
+@media (max-width: 900px) {
   .global-top-header {
     padding: 0 var(--space-20);
     padding-left: 60px; /* Room for mobile menu button */
   }
+}
+
+/* Phones with a notch / status bar overlay (app wrapped with viewport-fit=cover). */
+.global-top-header {
+  height: calc(56px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
 }

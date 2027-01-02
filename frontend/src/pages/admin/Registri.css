@@ -1,95 +1,727 @@
+/* ==========================================================================
+   REGISTRI DOKUMEN — MODAL STYLES (DETAIL, TAMBAH & EDIT)
+   ========================================================================== */
+
 .registri-modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(23, 32, 51, 0.5);
-  backdrop-filter: blur(2px);
+  background-color: rgba(6, 12, 22, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: modalFadeIn 0.2s ease-out;
+  padding: var(--space-20);
+  animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .registri-modal {
-  background-color: var(--surface);
-  border-radius: var(--radius-lg);
-  width: 90%;
+  background-color: var(--surface, #121c2b);
+  border: 1px solid var(--border-strong, #263447);
+  border-radius: var(--radius-xl, 16px);
+  width: 100%;
   max-width: 800px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  animation: modalSlideUp 0.3s ease-out;
+  box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
+  position: relative;
 }
 
+/* Modal Header */
+.registri-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border, #263447);
+  background: var(--surface, #121c2b);
+  gap: 16px;
+}
+
+.registri-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.registri-modal-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary-tint, rgba(125, 179, 238, 0.12));
+  border: 1px solid var(--primary-border, rgba(125, 179, 238, 0.28));
+  color: var(--primary, #7db3ee);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.registri-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary, #e6edf6);
+  margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  font-family: var(--font-heading);
+}
+
+.registri-modal-subtitle {
+  font-size: 12.5px;
+  color: var(--text-secondary, #a3b1c2);
+  margin: 2px 0 0 0;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 580px;
+}
+
+.registri-modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary, #a3b1c2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.registri-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border, #263447);
+  color: var(--text-primary, #e6edf6);
+}
+
+/* Modal Body */
 .registri-modal-body {
-  padding: var(--space-24);
+  padding: 22px 24px;
   overflow-y: auto;
   flex: 1;
 }
 
+/* Info Notice */
+.doc-info-notice {
+  background-color: var(--primary-light, #15283f);
+  border: 1px solid var(--primary-border, rgba(125, 179, 238, 0.3));
+  color: var(--text-primary, #e6edf6);
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.doc-info-notice .notice-icon {
+  color: var(--primary, #7db3ee);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Form Grid & Inputs */
 .registri-form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-20);
+  gap: 16px 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .form-group.full-width {
   grid-column: span 2;
 }
 
+.form-group label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #a3b1c2);
+  letter-spacing: 0.01em;
+}
+
+.form-input {
+  width: 100%;
+  height: 42px;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  font-family: inherit;
+  background-color: var(--surface-sunken, #0f1825);
+  color: var(--text-primary, #e6edf6);
+  border: 1px solid var(--border, #263447);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: var(--primary, #7db3ee);
+  box-shadow: 0 0 0 3px rgba(125, 179, 238, 0.2);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted, #74859a);
+}
+
+select.form-input {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2374859a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select.form-input option {
+  background-color: var(--surface, #121c2b);
+  color: var(--text-primary, #e6edf6);
+}
+
+input[type="date"].form-input {
+  color-scheme: dark;
+}
+
+.registri-field-hint {
+  font-size: 11.5px;
+  color: var(--text-muted, #74859a);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* File Upload Area */
 .file-upload-area {
-  border: 2px dashed var(--border);
-  border-radius: var(--radius-md);
-  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  border: 1.5px dashed var(--border-strong, #34465d);
+  border-radius: var(--radius-lg, 12px);
+  padding: 24px 20px;
   text-align: center;
   cursor: pointer;
-  background-color: var(--background);
+  background-color: var(--surface-sunken, #0f1825);
+  transition: background-color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
+}
+
+.file-upload-area:hover,
+.file-upload-area.is-dragging {
+  background-color: rgba(125, 179, 238, 0.08);
+  border-color: var(--primary, #7db3ee);
+}
+
+.file-upload-area.is-dragging {
+  border-style: solid;
+  box-shadow: 0 0 0 3px rgba(125, 179, 238, 0.25);
+}
+
+.file-upload-area.has-file {
+  border-style: solid;
+  border-color: var(--success-border, #1f4d3a);
+  background-color: var(--success-tint, #10291f);
+}
+
+.file-upload-area.has-error {
+  border-color: var(--danger-border, #5a2a2d);
+  background-color: var(--danger-tint, #2d1517);
+}
+
+.file-upload-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #e6edf6);
+  overflow-wrap: anywhere;
+}
+
+.file-upload-meta {
+  font-size: 12px;
+  color: var(--text-secondary, #a3b1c2);
+}
+
+.file-upload-clear {
+  margin-top: 6px;
+  background: var(--surface, #121c2b);
+  border: 1px solid var(--border, #263447);
+  border-radius: var(--radius-md, 8px);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, #a3b1c2);
+  cursor: pointer;
   transition: all 0.2s;
 }
 
-.file-upload-area:hover {
-  background-color: var(--primary-light);
-  border-color: var(--primary);
+.file-upload-clear:hover {
+  border-color: var(--primary, #7db3ee);
+  color: var(--primary, #7db3ee);
 }
 
-.mock-pdf-preview {
+.form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--danger, #f07a7a);
+  line-height: 1.45;
+}
+
+.form-error svg { flex-shrink: 0; margin-top: 2px; }
+
+.registri-form-error { margin: 0; padding: 0 24px 12px; }
+
+/* ==========================================================================
+   DETAIL DOKUMEN MODAL STYLES
+   ========================================================================== */
+
+.registri-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Header Lead Card */
+.registri-detail-lead-card {
+  background: var(--surface-sunken, #0f1825);
+  border: 1px solid var(--border, #263447);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.registri-lead-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.registri-detail-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary, #7db3ee);
+}
+
+.registri-detail-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary, #e6edf6);
+  margin: 0;
+  line-height: 1.4;
+  font-family: var(--font-heading);
+}
+
+.registri-detail-lead-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.registri-detail-chip {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary, #a3b1c2);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border, #263447);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+/* 4 Metadata Cards Grid */
+.registri-meta-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 14px;
+}
+
+.registri-meta-card {
+  background: var(--surface-sunken, #0f1825);
+  border: 1px solid var(--border, #263447);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.registri-meta-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted, #74859a);
+}
+
+.registri-meta-val {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary, #e6edf6);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.registri-filetype-val {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+/* Document Text Extraction / Preview Box */
+.registri-text-preview-panel {
+  border: 1px solid var(--border, #263447);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-sunken, #0f1825);
+}
+
+.registri-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border, #263447);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #a3b1c2);
+}
+
+.registri-preview-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.registri-preview-status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(125, 179, 238, 0.1);
+  color: var(--primary, #7db3ee);
+  border: 1px solid rgba(125, 179, 238, 0.25);
+}
+
+.registri-preview-terminal {
+  padding: 16px 20px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary, #a3b1c2);
+}
+
+.registri-preview-doc-title {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.registri-preview-doc-title h5 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary, #e6edf6);
+  margin: 0 0 2px 0;
+  letter-spacing: 0.02em;
+}
+
+.registri-preview-doc-title p {
+  font-size: 11px;
+  color: var(--text-muted, #74859a);
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+
+.registri-preview-divider {
+  height: 1px;
+  background: var(--border, #263447);
+  margin: 10px auto;
   width: 100%;
-  height: 300px;
-  background-color: #525659;
-  border-radius: var(--radius-md);
+}
+
+.registri-preview-chunk-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+}
+
+.registri-preview-chunk-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.registri-chunk-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary, #7db3ee);
+  margin-bottom: 3px;
+}
+
+.registri-chunk-text {
+  font-size: 12.5px;
+  color: var(--text-secondary, #a3b1c2);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.registri-preview-empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted, #74859a);
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   MODAL FOOTER & ACTION BUTTONS
+   ========================================================================== */
+
+.registri-modal-footer {
+  padding: 16px 24px;
+  background: var(--surface, #121c2b);
+  border-top: 1px solid var(--border, #263447);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.registri-footer-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.registri-btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border-strong, #34465d);
+  color: var(--text-secondary, #a3b1c2);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.registri-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary, #e6edf6);
+  border-color: var(--border, #475b75);
+}
+
+.registri-btn-outline {
+  background: rgba(125, 179, 238, 0.08);
+  border: 1px solid rgba(125, 179, 238, 0.35);
+  color: var(--primary, #7db3ee);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.registri-btn-outline:hover {
+  background: rgba(125, 179, 238, 0.16);
+  border-color: var(--primary, #7db3ee);
+}
+
+.registri-btn-success {
+  background: #16845b;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.registri-btn-success:hover {
+  background: #137450;
+}
+
+.registri-btn-primary {
+  background: var(--primary, #7db3ee);
+  color: var(--text-on-primary, #0B1626);
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.registri-btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark, #5e9bdb);
+  box-shadow: 0 4px 12px rgba(125, 179, 238, 0.3);
+}
+
+.registri-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .registri-form-grid { grid-template-columns: 1fr; }
+  .form-group.full-width { grid-column: span 1; }
+  .registri-meta-cards-grid { grid-template-columns: 1fr; }
+  .registri-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .registri-footer-right-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .registri-footer-right-actions button,
+  .registri-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Penanda berkas Word di daftar registri */
+.registri-type-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill, 999px);
+  background-color: var(--primary-tint);
+  color: var(--primary);
+  border: 1px solid var(--primary-border, var(--border));
+}
+.registri-word-note { font-size: 12px; color: var(--text-secondary); font-style: italic; }
+
+/* Topik dokumen (sama dengan Info Kampus) */
+.registri-topic-chip {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: var(--secondary-light, #EEF2F7);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.registri-topic-chip.is-akademik { background-color: var(--primary-tint); color: var(--primary); }
+.registri-topic-chip.is-beasiswa { background-color: var(--success-tint); color: var(--success); }
+.registri-topic-chip.is-lomba,
+.registri-topic-chip.is-seminar { background-color: var(--accent-tint, #F7EFDC); color: var(--accent-dark, #8A6A1F); }
+.registri-topic-chip.is-kkn,
+.registri-topic-chip.is-maba { background-color: var(--warning-tint, #FFF4E0); color: var(--warning, #B26B00); }
+.registri-field-hint { font-size: 12px; color: var(--text-muted); }
+
+.registri-uploader-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-sunken, #f1f5f9);
+  color: var(--primary, #0f4c81);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  grid-column: span 2;
-  margin-top: var(--space-12);
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border, #cbd5e1);
+  flex-shrink: 0;
 }
 
-.preview-content {
-  background-color: white;
-  width: 70%;
-  height: 90%;
-  color: black;
-  padding: var(--space-16);
-  font-family: serif;
-  font-size: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+/* Header & Filter Toolbar Layout */
+.registri-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-20);
+  margin-bottom: var(--space-20);
 }
 
-.doc-info-notice {
-  background-color: var(--primary-light);
-  color: var(--primary-dark);
-  padding: var(--space-12);
-  border-radius: var(--radius-md);
-  font-size: 13px;
+.registri-header-row .admin-page-header {
+  flex: 1;
+}
+
+.registri-header-row .admin-page-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.registri-header-row .admin-page-header .subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 850px;
+}
+
+.registri-filter-toolbar {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
-  margin-bottom: var(--space-20);
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+  flex-wrap: wrap;
+}
+
+.registri-filter-toolbar .registri-search-input {
+  min-width: 280px;
+  width: 320px;
 }
