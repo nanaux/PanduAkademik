@@ -1,0 +1,8 @@
+.privacy-page { min-height: 100vh; background: var(--background); color: var(--text-primary); padding: 40px 16px 64px; }
+.privacy-page article { max-width: 720px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border, #e4e7ec);
+  border-radius: 16px; padding: 28px clamp(18px, 4vw, 40px); }
+.privacy-page h1 { font-family: var(--font-heading); font-size: clamp(26px, 4vw, 34px); margin: 0 0 6px; color: var(--primary); }
+.privacy-updated { margin: 0 0 20px; color: var(--text-muted); font-size: var(--text-sm); }
+.privacy-page h2 { font-family: var(--font-heading); font-size: 19px; margin: 22px 0 6px; }
+.privacy-page p { line-height: 1.7; margin: 0; color: var(--text-secondary); }
+.privacy-back { display: inline-block; margin-top: 28px; color: var(--primary); font: 500 var(--text-sm) var(--font-nav); }

@@ -30,7 +30,7 @@ export const LoginPage = () => {
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
             </div>
             <div className="login-logo-text">
-              <span className="logo-text-title">JANGKAR</span>
+              <span className="logo-text-title">Pandu</span>
               <span className="logo-text-subtitle">Asisten Layanan Akademik</span>
             </div>
           </Link>
@@ -70,7 +70,7 @@ export const LoginPage = () => {
               </div>
               <div className="login-feature-text">
                 <h4>Transparan</h4>
-                <p>JANGKAR menyatakan jika informasi tidak tersedia.</p>
+                <p>Pandu menyatakan jika informasi tidak tersedia.</p>
               </div>
             </div>
           </div>
@@ -88,10 +88,10 @@ export const LoginPage = () => {
             <div className="form-logo-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
             </div>
-            <span className="form-logo-text">JANGKAR</span>
+            <span className="form-logo-text">Pandu</span>
           </div>
           
-          <h2 className="form-title">Masuk ke JANGKAR</h2>
+          <h2 className="form-title">Masuk ke Pandu</h2>
           <p className="form-subtitle">Gunakan akun akademik Anda untuk mengakses sistem.</p>
           
           <form className="login-form" onSubmit={handleLogin}>

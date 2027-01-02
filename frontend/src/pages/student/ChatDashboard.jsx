@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Send, Paperclip, Anchor, BookOpen, ShieldCheck, Clock, FileText, Navigation, Phone, RefreshCcw } from 'lucide-react';
+import { Send, Paperclip, Compass, BookOpen, ShieldCheck, Clock, FileText, Navigation, Phone, RefreshCcw } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { ChatBubbleUser, ChatBubbleSystem, SourceCitation, RefusalBanner } from '../../components/chat/ChatComponents';
@@ -44,11 +44,11 @@ export const ChatDashboard = () => {
     <div className="chat-welcome">
       <div className="welcome-logo">
         <div className="welcome-logo-icon">
-          <Anchor size={32} />
+          <Compass size={32} />
         </div>
       </div>
       
-      <h2 className="welcome-title">Selamat datang di JANGKAR</h2>
+      <h2 className="welcome-title">Selamat datang di Pandu</h2>
       <p className="welcome-subtitle">Ajukan pertanyaan seputar layanan dan aturan akademik UNP.</p>
       
       <div className="welcome-badges">
@@ -127,13 +127,13 @@ export const ChatDashboard = () => {
       <ChatBubbleUser message="Berapa nilai IPK saya saat ini?" />
       
       <ChatBubbleSystem>
-        <p>Maaf, JANGKAR tidak dapat menjawab pertanyaan tersebut karena informasi yang dibutuhkan tidak tersedia dalam dokumen resmi yang terverifikasi.</p>
+        <p>Maaf, Pandu tidak dapat menjawab pertanyaan tersebut karena informasi yang dibutuhkan tidak tersedia dalam dokumen resmi yang terverifikasi.</p>
         
         <RefusalBanner />
         
         <div className="citation-summary">
           <ShieldCheck size={14} />
-          <span>JANGKAR hanya menjawab berdasarkan sumber resmi yang tersedia dan terverifikasi.</span>
+          <span>Pandu hanya menjawab berdasarkan sumber resmi yang tersedia dan terverifikasi.</span>
         </div>
         
         <div className="refusal-actions">
@@ -144,7 +144,7 @@ export const ChatDashboard = () => {
         <Card className="refusal-suggestions" padding="sm">
           <div className="suggestions-header">
             <InfoIcon />
-            <span>Apa yang bisa ditanyakan ke JANGKAR?</span>
+            <span>Apa yang bisa ditanyakan ke Pandu?</span>
           </div>
           <ul className="suggestions-list">
             <li><CheckIcon /> Prosedur dan syarat akademik (yudisium, tugas akhir, dll)</li>
@@ -192,7 +192,7 @@ export const ChatDashboard = () => {
             </div>
           </form>
           <p className="chat-disclaimer">
-            JANGKAR hanya menjawab berdasarkan dokumen resmi yang terverifikasi oleh administrator.
+            Pandu hanya menjawab berdasarkan dokumen resmi yang terverifikasi oleh administrator.
           </p>
         </div>
       </div>

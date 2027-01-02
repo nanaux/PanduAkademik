@@ -109,7 +109,7 @@ const Document = () => {
             <div className="doc-section-card" style={{ backgroundColor: '#f0fdf4', borderColor: '#bbf7d0' }}>
               <h3 style={{ color: 'var(--success)' }}><CheckCircle size={18} /> Digunakan sebagai Sumber</h3>
               <p style={{ fontSize: '14px', color: '#166534' }}>
-                Dokumen ini merupakan salah satu referensi jawaban Asisten JANGKAR dengan {document.citations.length} kutipan relevan.
+                Dokumen ini merupakan salah satu referensi jawaban Asisten Pandu dengan {document.citations.length} kutipan relevan.
               </p>
             </div>
           )}

@@ -1,103 +1,974 @@
-.login-page {
+/* ==========================================================================
+   PANDU PROFESSIONAL SPLIT SCREEN LOGIN & ONBOARDING
+   ========================================================================== */
+
+.login-split-page {
   min-height: 100vh;
+  width: 100%;
+  background-color: #060b16;
+  color: #f8fafc;
+  display: flex;
+  position: relative;
+  overflow-x: hidden;
+  font-family: var(--font-family, 'Inter', -apple-system, sans-serif);
+}
+
+/* Top Right Language & Theme Switcher */
+.login-top-controls {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Split Screen 50% - 50% Layout */
+.login-split-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .login-split-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   PANEL KIRI (50%): Onboarding, Slider Maskot & Filosofi
+   ========================================================================== */
+.login-left-panel {
+  background: linear-gradient(155deg, #091224 0%, #060b17 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Blueprint subtle radial glow */
+.panel-ambient-glow {
+  position: absolute;
+  top: -120px;
+  left: -120px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15, 76, 129, 0.15) 0%, rgba(15, 76, 129, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.login-left-header,
+.login-intro-section,
+.login-slider-box,
+.login-bottom-actions {
+  position: relative;
+  z-index: 1;
+}
+
+/* Institution Badge */
+.unp-identity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.unp-pill-divider {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.unp-pill-sub {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Intro Title & Description */
+.login-intro-section {
+  margin: 28px 0 20px 0;
+}
+
+.login-intro-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #f8fafc;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: -0.025em;
+  margin: 0 0 10px 0;
+  line-height: 1.25;
+}
+
+.login-intro-desc {
+  font-size: 14.5px;
+  color: #94a3b8;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0;
+}
+
+/* Slider Box (Mouse Drag & Touch Capable) */
+.login-slider-box {
+  background: #0c1527;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.4);
+  cursor: grab;
+  user-select: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  margin: 12px 0;
+}
+
+.login-slider-box:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.5);
+}
+
+.login-slider-box.is-dragging {
+  cursor: grabbing;
+}
+
+/* Slider Meta Header */
+.slider-meta-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slider-category-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.slider-step-counter {
+  font-size: 13px;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-step-counter strong {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+/* Segmented Progress Bar */
+.slider-segmented-progress {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 20px 0;
+}
+
+.progress-segment {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.progress-segment.completed {
+  background: #0f4c81;
+}
+
+.progress-segment.active {
+  background: #38bdf8;
+}
+
+/* Active Slide Body: Mascot Frame + Text */
+.slider-card-body {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  min-height: 100px;
+  animation: slideBodyFade 0.25s ease-out;
+}
+
+@keyframes slideBodyFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slider-mascot-frame {
+  width: 74px;
+  height: 74px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--background);
-  padding: var(--space-24);
+  flex-shrink: 0;
+  padding: 6px;
+  box-sizing: border-box;
 }
 
-.login-card {
+.slider-mascot-img {
   width: 100%;
-  max-width: 440px;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm); /* Keep it subtle */
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s ease;
 }
 
-.login-header {
-  text-align: center;
-  margin-bottom: var(--space-32);
+.slider-card-body:hover .slider-mascot-img {
+  transform: scale(1.05);
 }
 
-.login-logo {
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--primary);
-  margin-bottom: var(--space-8);
-  letter-spacing: 0.5px;
+.slider-text-content {
+  flex: 1;
 }
 
-.login-title {
-  font-size: 24px;
+.slider-item-title {
+  font-size: 18px;
   font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: var(--space-8);
+  color: #f8fafc;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.01em;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
 }
 
-.login-subtitle {
-  color: var(--text-secondary);
-  font-size: 14px;
+.slider-item-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0;
 }
 
-.login-form {
+/* Slider Controls & Nav Action Row */
+.slider-actions-row {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-20);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.form-group {
+.slider-nav-group {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+  gap: 8px;
 }
 
-.form-group label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.form-input {
-  padding: 12px 16px;
-  border: 1px solid #CBD5E1; /* Distinct visible border */
-  border-radius: var(--radius-md);
-  font-family: inherit;
-  font-size: 14px;
-  background-color: #F8FAFC;
-  outline: none;
+.slider-nav-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
   transition: all 0.2s ease;
-  color: var(--text-primary);
 }
 
-.form-input:focus {
-  border-color: var(--primary);
-  background-color: var(--surface);
-  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+.slider-nav-circle:hover {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  transform: scale(1.05);
 }
 
-.form-input::placeholder {
-  color: var(--text-muted);
-}
-
-.login-actions {
-  margin-top: var(--space-8);
-}
-
-.login-footer {
-  margin-top: var(--space-32);
-  text-align: center;
-}
-
-.link-button {
+.slider-text-btn {
   background: none;
   border: none;
-  color: var(--primary);
-  font-size: 14px;
-  font-weight: 500;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: color 0.15s ease;
 }
 
-.link-button:hover {
+.slider-text-btn:hover {
+  color: #f8fafc;
   text-decoration: underline;
+}
+
+.slider-start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  background: #0f4c81;
+  color: #ffffff;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.35);
+}
+
+.slider-start-btn:hover {
+  background: #135ea0;
+  transform: translateX(3px);
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.5);
+}
+
+/* Bottom Action Buttons: Petunjuk di HP & Filosofi Pandu */
+.login-bottom-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.split-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #0b1426;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-action-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #0e1930;
+  box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.35);
+}
+
+.btn-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-icon-wrap.phone-icon {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+}
+
+.btn-icon-wrap.philo-icon {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+.btn-text-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.btn-main-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+
+.btn-sub-label {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+
+/* ==========================================================================
+   PANEL KANAN (50%): Area Login & Pendaftaran Mahasiswa
+   ========================================================================== */
+.login-right-panel {
+  background-color: #070c18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  position: relative;
+}
+
+.login-form-wrapper {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+/* Brand Header */
+.login-brand-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.login-brand-link:hover {
+  transform: scale(1.02);
+}
+
+.login-brand-name {
+  font-size: 34px;
+  font-weight: 800;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+}
+
+.login-brand-desc {
+  font-size: 13.5px;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 380px;
+  margin-inline: auto;
+}
+
+/* Segmented Tabs: Masuk / Daftar */
+.login-segmented-tabs {
+  background: #0b1426;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.segmented-tab {
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.segmented-tab.is-active {
+  background: #0f4c81;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 76, 129, 0.4);
+}
+
+/* Form Fields */
+.login-form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth-field-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.auth-text-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: #0b1426;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.auth-text-input:focus {
+  border-color: #0f4c81;
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.25);
+  background: #0e1930;
+}
+
+.auth-text-input::placeholder {
+  color: #64748b;
+}
+
+.auth-field-hint {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Error Banner */
+.auth-error-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  color: #fb7185;
+  font-size: 13px;
+}
+
+.auth-submit-row {
+  margin-top: 6px;
+}
+
+/* Roles Hint */
+.auth-roles-card {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.auth-role-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.role-cap-icon {
+  color: #38bdf8;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.role-shield-icon {
+  color: #10b981;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.auth-role-line strong {
+  color: #f8fafc;
+}
+
+/* Back to Home Button */
+.login-bottom-home {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.home-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.home-link-pill:hover {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+
+/* ==========================================================================
+   MODAL DIALOGS: Petunjuk Akses di HP & Filosofi Pandu
+   ========================================================================== */
+
+.login-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 9, 18, 0.75);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.login-modal-card {
+  background: #0c1527;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-mobile-guide {
+  max-width: 620px;
+}
+
+.modal-philosophy {
+  max-width: 600px;
+}
+
+.login-modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-title-wrap h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.modal-tagline {
+  display: block;
+  font-size: 12.5px;
+  color: #fbbf24;
+  font-style: italic;
+  margin-top: 3px;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.modal-close-btn:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.login-modal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #cbd5e1;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.login-modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Modal 1: Layout Smartphone Mockup + Steps */
+.mobile-guide-layout {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+@media (max-width: 580px) {
+  .mobile-guide-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.phone-mockup-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.phone-mockup-frame {
+  width: 150px;
+  height: 270px;
+  border: 6px solid #1e293b;
+  border-radius: 28px;
+  background: #091222;
+  position: relative;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  padding: 10px 8px;
+}
+
+.phone-notch {
+  width: 44px;
+  height: 6px;
+  background: #1e293b;
+  border-radius: 999px;
+  margin: 0 auto 10px auto;
+}
+
+.phone-screen-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phone-screen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phone-screen-logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.phone-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+.phone-search-bar {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  color: #94a3b8;
+}
+
+.phone-card-snippet {
+  background: rgba(15, 76, 129, 0.2);
+  border: 1px solid rgba(15, 76, 129, 0.4);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.phone-snippet-tag {
+  font-size: 8px;
+  font-weight: 700;
+  color: #38bdf8;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.phone-card-snippet p {
+  font-size: 8px;
+  color: #e2e8f0;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.phone-quick-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.phone-quick-pills span {
+  font-size: 7.5px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #94a3b8;
+}
+
+/* 5 Steps List */
+.mobile-intro-text {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.smart-step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.smart-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9px;
+  padding: 8px 12px;
+}
+
+.smart-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0f4c81;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.smart-step-content {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.smart-step-content strong {
+  color: #f8fafc;
+}
+
+/* Modal 2: Filosofi Pandu */
+.philo-section-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.philo-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.philo-main-text {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.philo-identity-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.philo-brand-emblem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.philo-brand-text strong {
+  display: block;
+  font-size: 14px;
+  color: #f8fafc;
+}
+
+.philo-brand-text span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.philo-traits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.philo-trait-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.philo-conclusion-box {
+  text-align: center;
+  padding: 14px 18px;
+  background: rgba(15, 76, 129, 0.1);
+  border: 1px solid rgba(15, 76, 129, 0.3);
+  border-radius: 12px;
+}
+
+.philo-closing-line {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0 0 4px 0;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.philo-subclosing-line {
+  font-size: 13px;
+  font-style: italic;
+  color: #38bdf8;
+  margin: 0;
 }

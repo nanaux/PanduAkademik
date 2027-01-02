@@ -1,32 +1,79 @@
-import React from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { FileText, ArrowLeft, ExternalLink } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { FileText, ArrowLeft, ExternalLink, FileX2 } from 'lucide-react';
 import TopHeader from '../components/layout/TopHeader';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import StatusBadge from '../components/common/StatusBadge';
-import { documents } from '../data/documents';
-import { initialConversations } from '../data/conversations';
+import { api, mapDocument } from '../api/client';
+import { useI18n } from '../i18n';
 import './SourceDetail.css';
 
 const SourceDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  
-  // Find document
-  const doc = documents.find(d => d.id === id) || documents[1];
-  
-  // Find associated quote from mock conversations
-  const citationMsg = initialConversations.find(m => m.citation && m.citation.documentId === doc.id);
-  const citation = citationMsg ? citationMsg.citation : null;
+  const location = useLocation();
+  const { t } = useI18n();
+  // Sitasi dikirim dari CitationCard lewat navigate(..., { state: { citation } })
+  const citation = location.state?.citation || null;
+  const [doc, setDoc] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    api('/api/documents/public')
+      .then(rows => setDoc(rows.map(mapDocument).find(d => d.id === String(id)) || null))
+      .catch(() => setDoc(null))
+      .finally(() => setLoading(false));
+  }, [id]);
+
+  /* Previously this returned null, so a slow fetch or a missing document
+     both rendered a blank page with no explanation. */
+  if (loading) {
+    return (
+      <div className="source-detail-page">
+        <TopHeader title={t('source.title')} />
+        <div className="source-state" role="status">
+          <span className="source-spinner" aria-hidden="true" />
+          <p>{t('source.loading')}</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!doc) {
+    return (
+      <div className="source-detail-page">
+        <TopHeader
+          title={t('source.title')}
+          action={
+            <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => navigate(-1)}>
+              {t('common.back')}
+            </Button>
+          }
+        />
+        <div className="source-state">
+          <FileX2 size={36} color="var(--text-muted)" />
+          <h3>{t('source.notFoundTitle')}</h3>
+          <p>
+            {t('source.notFoundText')}
+          </p>
+          <Button onClick={() => navigate('/documents')}>{t('source.seeDocs')}</Button>
+        </div>
+      </div>
+    );
+  }
+
+  // PDF dibuka langsung di halaman yang dikutip; Word diunduh (browser tidak bisa menampilkannya)
+  const isWord = (citation?.fileType || doc.fileType) === 'docx';
+  const pdfLink = citation && !isWord ? `${doc.fileUrl}#page=${citation.page}` : doc.fileUrl;
 
   return (
     <div className="source-detail-page">
       <TopHeader 
-        title="Detail Sumber" 
+        title={t('source.title')} 
         action={
           <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => navigate(-1)}>
-            Kembali
+            {t('common.back')}
           </Button>
         }
       />
@@ -34,7 +81,7 @@ const SourceDetail = () => {
       <div className="source-content-grid">
         <div className="source-main">
           <Card className="source-quote-card" padding="lg">
-            <h3 className="section-title">Kutipan Sumber</h3>
+            <h3 className="section-title">{t('source.quoteTitle')}</h3>
             <div className="quote-container">
               {citation ? (
                 <>
@@ -42,20 +89,20 @@ const SourceDetail = () => {
                     <span className="quote-highlight">{citation.quote}</span>
                   </p>
                   <div className="quote-meta">
-                    Halaman {citation.page}
+                    {t('common.page')} {citation.page}
                   </div>
                 </>
               ) : (
-                <p>Bagian kutipan tidak ditemukan untuk simulasi ini.</p>
+                <p>{t('source.noQuote')}</p>
               )}
             </div>
             
             <div className="quote-actions">
               <Button 
-                onClick={() => window.open(doc.fileUrl, '_blank')}
+                onClick={() => window.open(pdfLink, '_blank')}
                 icon={<ExternalLink size={16} />}
               >
-                Buka Dokumen PDF
+                {isWord ? t('docs.downloadWord') : t('source.openPdf')}
               </Button>
             </div>
           </Card>
@@ -71,20 +118,20 @@ const SourceDetail = () => {
             
             <div className="meta-list">
               <div className="meta-item">
-                <span className="meta-label">Kategori</span>
+                <span className="meta-label">{t('docs.metaCategory')}</span>
                 <span className="meta-value">{doc.category}</span>
               </div>
               <div className="meta-item">
-                <span className="meta-label">Versi</span>
+                <span className="meta-label">{t('common.version')}</span>
                 <span className="meta-value">{doc.version}</span>
               </div>
               <div className="meta-item">
-                <span className="meta-label">Masa Berlaku</span>
+                <span className="meta-label">{t('docs.metaValidity')}</span>
                 <span className="meta-value">{doc.validity}</span>
               </div>
               {citation && (
                 <div className="meta-item highlight-item">
-                  <span className="meta-label">Bagian Referensi</span>
+                  <span className="meta-label">{t('source.refSection')}</span>
                   <span className="meta-value">{citation.section}</span>
                 </div>
               )}

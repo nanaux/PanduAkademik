@@ -22,7 +22,7 @@ export const LandingPage = () => {
           </h1>
           
           <p className="hero-subtitle">
-            JANGKAR membantu mahasiswa menemukan informasi akademik berdasarkan dokumen resmi yang telah diverifikasi. Setiap jawaban dilengkapi sumber pasal dan halaman yang dapat ditelusuri.
+            Pandu membantu mahasiswa menemukan informasi akademik berdasarkan dokumen resmi yang telah diverifikasi. Setiap jawaban dilengkapi sumber pasal dan halaman yang dapat ditelusuri.
           </p>
           
           <div className="hero-actions">
@@ -57,7 +57,7 @@ export const LandingPage = () => {
       <section className="features-section" id="tentang">
         <div className="container">
           <div className="section-header">
-            <span className="section-subtitle">MENGAPA JANGKAR?</span>
+            <span className="section-subtitle">MENGAPA PANDU?</span>
             <h2 className="section-title">Jawaban Akademik yang Dapat Dipercaya</h2>
             <p className="section-desc">
               Dirancang khusus untuk mahasiswa UNP yang membutuhkan informasi akademik akurat dan terverifikasi.
@@ -94,7 +94,7 @@ export const LandingPage = () => {
               </div>
               <h3 className="feature-title">Transparan</h3>
               <p className="feature-text">
-                Jika informasi tidak ditemukan dalam dokumen resmi, JANGKAR akan menyatakan secara jelas bahwa jawaban tidak tersedia.
+                Jika informasi tidak ditemukan dalam dokumen resmi, Pandu akan menyatakan secara jelas bahwa jawaban tidak tersedia.
               </p>
             </Card>
           </div>
@@ -106,7 +106,7 @@ export const LandingPage = () => {
         <div className="container">
           <div className="section-header">
             <span className="section-subtitle">CARA KERJA</span>
-            <h2 className="section-title">Bagaimana JANGKAR Bekerja?</h2>
+            <h2 className="section-title">Bagaimana Pandu Bekerja?</h2>
           </div>
           
           <div className="steps-container">
@@ -190,7 +190,7 @@ export const LandingPage = () => {
         <div className="container">
           <div className="section-header">
             <span className="section-subtitle">DOKUMEN YANG DIGUNAKAN</span>
-            <h2 className="section-title">Sumber Informasi JANGKAR</h2>
+            <h2 className="section-title">Sumber Informasi Pandu</h2>
             <p className="section-desc">
               Semua jawaban diambil dari dokumen berikut yang telah diverifikasi dan dinyatakan berlaku.
             </p>

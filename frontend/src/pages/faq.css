@@ -64,7 +64,7 @@
 }
 
 .faq-question-btn:hover {
-  background-color: #FAFCFF;
+  background-color: var(--surface-sunken);
 }
 
 .faq-item.open .faq-question-btn {
@@ -105,3 +105,5 @@
     padding: var(--space-20);
   }
 }
+
+.faq-lang-note { font-size: var(--text-sm); font-style: italic; margin-top: var(--space-8); }

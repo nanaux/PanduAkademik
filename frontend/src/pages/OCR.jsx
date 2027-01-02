@@ -6,9 +6,11 @@ import Button from '../components/common/Button';
 import { EmptyState, ErrorState, LoadingState } from '../components/common/StateUI';
 import { documents } from '../data/documents';
 import { mockOCRData } from '../data/ocrData';
+import { useI18n } from '../i18n';
 import './ocr.css';
 
 const OCR = () => {
+  const { t } = useI18n();
   const [selectedDocId, setSelectedDocId] = useState('');
   const [ocrState, setOcrState] = useState('INITIAL'); // INITIAL, PROCESSING, SUCCESS, ERROR
   
@@ -37,13 +39,12 @@ const OCR = () => {
   };
 
   const copyText = (text) => {
-    navigator.clipboard.writeText(text);
-    alert('Teks berhasil disalin!');
+    navigator.clipboard?.writeText(text).then(() => alert(t('ocr.copied'))).catch(() => {});
   };
 
   return (
     <div className="ocr-page">
-      <TopHeader title="OCR Dokumen" />
+      <TopHeader title={t('ocr.title')} />
 
       <div className="ocr-content-wrapper">
         
@@ -53,9 +54,9 @@ const OCR = () => {
             <ScanLine size={28} />
           </div>
           <div className="ocr-hero-text">
-            <h1 className="ocr-hero-title">Studio Ekstraksi Teks (OCR)</h1>
+            <h1 className="ocr-hero-title">{t('ocr.heroTitle')}</h1>
             <p className="ocr-hero-subtitle">
-              Pindai dokumen PDF konvensional dan esktrak seluruh teks yang terkandung di dalamnya ke dalam format data terstruktur. Modul ini menjadi pintu masuk pangkalan pengetahuan (knowledge base) asisten cerdas JANGKAR.
+              {t('ocr.heroText')}
             </p>
           </div>
         </div>
@@ -64,11 +65,11 @@ const OCR = () => {
         <div className="ocr-toolbar card-elevated">
           <div className="ocr-toolbar-left">
             <FileCheck size={20} className="toolbar-icon" />
-            <h2 className="toolbar-title">Simulasi Pendaftaran Dokumen</h2>
+            <h2 className="toolbar-title">{t('ocr.toolbarTitle')}</h2>
           </div>
           <div className="ocr-toolbar-right">
             <div className="selector-group">
-              <label htmlFor="doc-select" className="sr-only">Pilih Dokumen</label>
+              <label htmlFor="doc-select" className="sr-only">{t('ocr.selectLabel')}</label>
               <select 
                 id="doc-select" 
                 className="doc-select"
@@ -76,7 +77,7 @@ const OCR = () => {
                 onChange={(e) => setSelectedDocId(e.target.value)}
                 disabled={ocrState === 'PROCESSING'}
               >
-                <option value="">-- Pilih dokumen untuk di pindai --</option>
+                <option value="">{t('ocr.selectPlaceholder')}</option>
                 {documents.map(doc => (
                   <option key={doc.id} value={doc.id}>{doc.name}</option>
                 ))}
@@ -88,7 +89,7 @@ const OCR = () => {
               disabled={!selectedDocId || ocrState === 'PROCESSING'}
               icon={<Play size={16} />}
             >
-              Mulai OCR
+              {t('ocr.start')}
             </Button>
           </div>
         </div>
@@ -97,19 +98,19 @@ const OCR = () => {
           {/* Left Column: Preview */}
           <div className="ocr-column ocr-preview card-elevated">
             <div className="column-header">
-              <h3 className="column-title">Penampil Dokumen</h3>
+              <h3 className="column-title">{t('ocr.viewer')}</h3>
             </div>
             <div className="column-body preview-container">
               {!selectedDoc ? (
                 <EmptyState 
                   icon={FileText}
-                  title="Pratinjau Kosong"
-                  description="Pilih dokumen pada bilah di atas untuk memuat tinjauan PDF."
+                  title={t('ocr.previewEmptyTitle')}
+                  description={t('ocr.previewEmptyText')}
                 />
               ) : (
                 <iframe 
                   src={`${selectedDoc.fileUrl}#toolbar=0`} 
-                  title="PDF Preview"
+                  title={t('ocr.previewFrame')}
                   className="pdf-preview-iframe"
                 />
               )}
@@ -119,54 +120,54 @@ const OCR = () => {
           {/* Right Column: Results */}
           <div className="ocr-column ocr-results card-elevated">
             <div className="column-header">
-              <h3 className="column-title">Terminal Ekstraksi</h3>
+              <h3 className="column-title">{t('ocr.terminal')}</h3>
             </div>
             <div className={`column-body results-container ${ocrState !== 'SUCCESS' ? 'centered-state' : ''}`}>
               
               {ocrState === 'INITIAL' && (
                 <EmptyState 
-                  title="Menunggu Perintah"
-                  description="Klik tombol 'Mulai OCR' untuk memindai dokumen yang Anda pilih."
+                  title={t('ocr.waitingTitle')}
+                  description={t('ocr.waitingText')}
                 />
               )}
 
               {ocrState === 'PROCESSING' && (
-                <LoadingState message="Pemindaian karakter optik sedang berlangsung secara internal..." />
+                <LoadingState message={t('ocr.processing')} />
               )}
 
               {ocrState === 'ERROR' && (
                 <ErrorState 
-                  title="Integrasi Teks Gagal"
-                  description="Sistem gagal mengenali pola karakter dokumen. Harap pastikan pdf dapat terbaca nalar optik."
+                  title={t('ocr.errorTitle')}
+                  description={t('ocr.errorText')}
                   onRetry={startOCR}
                 />
               )}
 
               {ocrState === 'SUCCESS' && selectedDocId && mockOCRData[selectedDocId] && (
                 <div className="ocr-success-view">
-                  <div className="success-banner">Berhasil diproses dan dienkripsi ke database vektor.</div>
+                  <div className="success-banner">{t('ocr.success')}</div>
                   
                   <div className="ocr-stats-bar">
                     <div className="stat-item">
                       <span className="stat-value">{mockOCRData[selectedDocId].stats.chars}</span>
-                      <span className="stat-label">Karakter</span>
+                      <span className="stat-label">{t('ocr.chars')}</span>
                     </div>
                     <div className="stat-item">
                       <span className="stat-value">{mockOCRData[selectedDocId].stats.words}</span>
-                      <span className="stat-label">Kata</span>
+                      <span className="stat-label">{t('ocr.words')}</span>
                     </div>
                     <div className="stat-item">
                       <span className="stat-value">{mockOCRData[selectedDocId].stats.paragraphs}</span>
-                      <span className="stat-label">Paragraf</span>
+                      <span className="stat-label">{t('ocr.paragraphs')}</span>
                     </div>
                   </div>
 
                   <div className="text-processing-grid">
                     <div className="text-box-col">
                       <div className="text-box-header">
-                        <h4>Raw Extracted Text</h4>
+                        <h4>{t('ocr.rawText')}</h4>
                         <button className="copy-btn" onClick={() => copyText(mockOCRData[selectedDocId].rawText)}>
-                          <Copy size={13} /> Salin
+                          <Copy size={13} /> {t('ocr.copy')}
                         </button>
                       </div>
                       <div className="text-box-content raw-text">
@@ -176,9 +177,9 @@ const OCR = () => {
                     
                     <div className="text-box-col">
                       <div className="text-box-header">
-                        <h4>Cleaned Information</h4>
+                        <h4>{t('ocr.cleanText')}</h4>
                         <button className="copy-btn" onClick={() => copyText(mockOCRData[selectedDocId].processedText)}>
-                          <Copy size={13} /> Salin
+                          <Copy size={13} /> {t('ocr.copy')}
                         </button>
                       </div>
                       <div className="text-box-content processed-text">
@@ -189,7 +190,7 @@ const OCR = () => {
 
                   <div className="ocr-actions">
                     <Button variant="outline" size="sm" onClick={resetOCR} icon={<RefreshCw size={14} />}>
-                      Kosongkan Terminal
+                      {t('ocr.clear')}
                     </Button>
                   </div>
                 </div>

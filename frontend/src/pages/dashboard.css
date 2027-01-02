@@ -100,3 +100,70 @@
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: var(--space-24);
 }
+
+.question-hint {
+  display: block;
+  margin-top: var(--space-8);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.dashboard-recent { margin-top: var(--space-32); }
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.recent-list li + li { border-top: 1px solid var(--border-subtle); }
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  color: var(--text-primary);
+  transition: background-color var(--dur) var(--ease);
+}
+
+.recent-item:hover { background-color: var(--primary-tint); color: var(--text-primary); }
+.recent-item svg { color: var(--primary); flex-shrink: 0; }
+
+.recent-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.recent-count { font-size: var(--text-xs); color: var(--text-secondary); }
+.recent-arrow { color: var(--text-muted) !important; }
+
+.docs-state {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding: var(--space-16);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-sunken);
+}
+
+.docs-more {
+  display: inline-block;
+  margin-top: var(--space-16);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+/* Acara terdekat (Info Kampus) */
+.dashboard-events { margin-top: var(--space-32); }
+.dashboard-events-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
+.dashboard-events-all { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-sm); font-weight: 600; color: var(--primary); }
+.dashboard-events-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-12); align-items: start; }
+@media (max-width: 480px) { .dashboard-events-list { grid-template-columns: 1fr; } }

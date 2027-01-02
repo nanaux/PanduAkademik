@@ -1,33 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import TopHeader from '../components/layout/TopHeader';
+import { api } from '../api/client';
 import './faq.css';
+import { useI18n } from '../i18n';
 
 const FAQ = () => {
+  const { t, lang } = useI18n();
   const [openIndex, setOpenIndex] = useState(0);
 
-  const faqs = [
-    {
-      question: "Apa itu JANGKAR?",
-      answer: "JANGKAR (Asisten Layanan Akademik Berbasis Dokumen Resmi Kampus) adalah asisten percakapan cerdas yang khusus dirancang untuk membantu mahasiswa menemukan informasi terkait layanan administrasi dan akademik langsung dari dokumen resmi universitas tanpa perlu membaca puluhan halaman secara manual."
-    },
-    {
-      question: "Apakah informasi yang diberikan JANGKAR valid?",
-      answer: "Ya, 100% valid. Sistem JANGKAR tidak menggunakan jawaban karangan (halusinasi AI generik), melainkan menggunakan sistem retrieval (RAG) yang membatasi informasi hanya pada isi PDF dokumen resmi kampus yang telah divalidasi oleh administrator."
-    },
-    {
-      question: "Dokumen apa saja yang tersedia di JANGKAR saat ini?",
-      answer: "Saat ini JANGKAR mendukung beberapa panduan dasar mahasiswa, antara lain Panduan Akademik Fakultas, Panduan Pelaksanaan PKL (Praktik Kerja Lapangan), serta Panduan Penyusunan dan Pelaksanaan Tugas Akhir (TA) Mahasiswa UNP."
-    },
-    {
-      question: "Bagaimana cara melihat sumber asli dokumen dari jawaban yang diberikan?",
-      answer: "Setiap kali JANGKAR menjawab, di bawah jawaban tersebut akan tersemat 'Kotak Sumber Dokumen' lengkap dengan informasi pasal dan halaman. Anda cukup mengklik tombol 'Lihat Sumber' pada kotak tersebut untuk membuka penampil PDF yang langsung mengarah pada halaman aslinya."
-    },
-    {
-      question: "Apa fungsi fitur OCR Dokumen?",
-      answer: "Fitur OCR (Optical Character Recognition) disediakan agar mahasiswa dapat memindai teks dari dokumen hasil scan fisik (seperti surat edaran cetak yang di-scan) menjadi teks digital yang mudah dibaca dan disalin langsung melalui browser Anda."
-    }
-  ];
+  const [faqs, setFaqs] = useState([]);
+  const [state, setState] = useState('loading');
+
+  /* Managed by admin on the FAQ page of the admin panel. */
+  useEffect(() => {
+    api('/api/faq')
+      .then(rows => { setFaqs(rows); setState('ready'); })
+      .catch(() => setState('error'));
+  }, []);
 
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -35,20 +25,25 @@ const FAQ = () => {
 
   return (
     <div className="faq-page">
-      <TopHeader title="FAQ" />
+      <TopHeader title={t('faq.title')} />
       
       <div className="faq-content">
         <div className="faq-header-text">
-          <h2 className="faq-page-title">Pertanyaan yang Sering Diajukan</h2>
-          <p className="faq-page-subtitle">Pahami lebih lanjut tentang cara kerja dan informasi ketersediaan layanan pada sistem JANGKAR.</p>
+          <h2 className="faq-page-title">{t('faq.heading')}</h2>
+          <p className="faq-page-subtitle">{t('faq.subtitle')}</p>
+          {lang !== 'id' && state === 'ready' && faqs.length > 0 && <p className="faq-page-subtitle faq-lang-note">{t('faq.sourceNote')}</p>}
         </div>
 
+        {state === 'loading' && <p className="faq-page-subtitle">{t('faq.loading')}</p>}
+        {state === 'error' && <p className="faq-page-subtitle">{t('faq.error')}</p>}
+        {state === 'ready' && faqs.length === 0 && <p className="faq-page-subtitle">{t('faq.empty')}</p>}
         <div className="faq-list">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div key={index} className={`faq-item ${isOpen ? 'open' : ''}`}>
-                <button 
+              <div key={faq.id} className={`faq-item ${isOpen ? 'open' : ''}`}>
+                <button
+                  type="button"
                   className="faq-question-btn" 
                   onClick={() => toggleFAQ(index)}
                   aria-expanded={isOpen}
